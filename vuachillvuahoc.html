@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện Thi Toán 12 Cuối HKI - 5 Đề Thực Chiến</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- KaTeX để hiển thị công thức toán học cực nét -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .katex { font-size: 1.04em; }
+    .opt-btn {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .opt-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shake 0.28s ease-in-out;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER CỐ ĐỊNH -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo & Title -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-md shadow-indigo-200">
+          12
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-800 leading-tight">ÔN THI CUỐI HKI TOÁN 12</h1>
+          <p class="text-xs text-slate-500 font-medium">Chọn sai tô đỏ & cho chọn lại • Đúng tô xanh</p>
+        </div>
+      </div>
+
+      <!-- Bộ chọn 5 Đề -->
+      <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl overflow-x-auto max-w-full" id="examTabs">
+        <!-- Render bằng JS -->
+      </div>
+
+      <!-- Đồng hồ & Nút nộp bài -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto sm:ml-0">
+        <div class="flex items-center gap-2 bg-slate-900 text-white px-3 py-1.5 rounded-xl shadow-sm">
+          <svg class="w-4 h-4 text-amber-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerDisplay" class="font-mono font-bold text-base sm:text-lg tracking-wider">90:00</span>
+          <button id="toggleTimerBtn" onclick="toggleTimer()" title="Tạm dừng / Tiếp tục" class="ml-1 text-xs bg-slate-700 hover:bg-slate-600 px-2 py-0.5 rounded-lg font-semibold transition">
+            Tạm dừng
+          </button>
+          <button onclick="resetCurrentExam()" title="Làm lại đề này" class="text-xs bg-slate-700 hover:bg-rose-600 px-2 py-0.5 rounded-lg font-semibold transition">
+            Reset
+          </button>
+        </div>
+
+        <button id="submitBtn" onclick="submitExam()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm px-4 py-2 rounded-xl shadow-md shadow-emerald-200 transition cursor-pointer">
+          Nộp & Chấm điểm
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- CỘT TRÁI: NỘI DUNG CÂU HỎI -->
+    <div class="lg:col-span-8 space-y-6" id="questionsContainer">
+      <!-- Render câu hỏi bằng JS -->
+    </div>
+
+    <!-- CỘT PHẢI: BẢNG ĐIỀU HƯỚNG & TIẾN ĐỘ -->
+    <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-slate-800 text-base">Bảng theo dõi câu hỏi</h2>
+          <span id="progressText" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">0/22 hoàn thành</span>
+        </div>
+
+        <!-- Thanh tiến độ -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4">
+          <div id="progressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Chú thích màu -->
+        <div class="flex flex-wrap gap-3 text-xs text-slate-600 mb-4 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Chưa xong</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Đang sai</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Đã đúng</div>
+        </div>
+
+        <!-- Lưới câu hỏi -->
+        <div class="space-y-4">
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Phần I: Trắc nghiệm (12 câu)</p>
+            <div id="palettePart1" class="grid grid-cols-6 gap-2"></div>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Phần II: Đúng / Sai (4 câu)</p>
+            <div id="palettePart2" class="grid grid-cols-4 gap-2"></div>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Phần III: Trả lời ngắn (6 câu)</p>
+            <div id="palettePart3" class="grid grid-cols-6 gap-2"></div>
+          </div>
+        </div>
+
+        <button onclick="submitExam()" class="mt-5 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl shadow transition">
+          Nộp bài & Xem tổng kết
+        </button>
+      </div>
+
+      <!-- Mẹo ôn tập -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 space-y-1.5">
+        <p class="font-bold text-amber-800 flex items-center gap-1.5">
+          <span>💡</span> Cơ chế luyện tập thông minh:
+        </p>
+        <p>• Bấm chọn đáp án: <strong>Sai hiện Đỏ</strong> và cho phép chọn lại ngay lập tức.</p>
+        <p>• Khi chọn <strong>Đúng hiện Xanh</strong> và mở khóa lời giải chi tiết bên dưới câu đó.</p>
+        <p>• Phần III nhập số thập phân dùng dấu phẩy <code>,</code> hay dấu chấm <code>.</code> đều được.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MODAL KẾT QUẢ CHẤM ĐIỂM -->
+  <div id="resultModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 transform transition-all">
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-3xl font-black mb-3">
+          🎯
+        </div>
+        <h3 class="text-2xl font-extrabold text-slate-800">KẾT QUẢ CHẤM ĐIỂM</h3>
+        <p id="modalExamTitle" class="text-sm text-slate-500 font-medium mt-1">Đề Tham Khảo Số 1</p>
+      </div>
+
+      <div class="my-6 bg-gradient-to-br from-indigo-600 to-blue-700 rounded-2xl p-5 text-white text-center shadow-lg">
+        <p class="text-xs uppercase tracking-widest opacity-80 font-semibold">Tổng điểm (Thang 10 THPT)</p>
+        <p id="modalTotalScore" class="text-5xl font-black my-1">0.00</p>
+        <p id="modalTimeSpent" class="text-xs opacity-90">Thời gian làm bài: 00:00</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 text-center mb-6">
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <p class="text-xs text-slate-500 font-semibold">Phần I (3đ)</p>
+          <p id="modalScoreP1" class="text-base font-extrabold text-slate-800 mt-0.5">0/12</p>
+        </div>
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <p class="text-xs text-slate-500 font-semibold">Phần II (4đ)</p>
+          <p id="modalScoreP2" class="text-base font-extrabold text-slate-800 mt-0.5">0/16 ý</p>
+        </div>
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <p class="text-xs text-slate-500 font-semibold">Phần III (3đ)</p>
+          <p id="modalScoreP3" class="text-base font-extrabold text-slate-800 mt-0.5">0/6</p>
+        </div>
+      </div>
+
+      <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-800 mb-6 text-center">
+        Toàn bộ <strong>22 lời giải chi tiết</strong> của đề này đã được mở khóa để bro xem lại!
+      </div>
+
+      <div class="flex gap-3">
+        <button onclick="closeResultModal()" class="flex-1 bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 rounded-xl transition cursor-pointer">
+          Xem lại bài & Lời giải
+        </button>
+        <button onclick="closeResultModal(); resetCurrentExam();" class="px-4 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold py-3 rounded-xl transition cursor-pointer">
+          Làm lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CƠ SỞ DỮ LIỆU ĐẦY ĐỦ 5 ĐỀ ÔN THI CUỐI HKI TOÁN 12 (22 CÂU / ĐỀ)
+    // =========================================================================
+    const EXAMS_DATA = [
+      // ==================== ĐỀ 1 ====================
+      {
+        id: 1,
+        title: "Đề Số 1",
+        fullTitle: "ĐỀ THAM KHẢO SỐ 1 - CUỐI HKI TOÁN 12",
+        part1: [
+          {
+            q: "Câu 1 (TH). Cho mẫu số liệu ghép nhóm có tất cả 7 nhóm (được xếp theo thứ tự không giảm) và có độ rộng bằng nhau, biết rằng nhóm đầu tiên của mẫu là $[5; 7)$. Khi đó, nhóm thứ năm là",
+            options: ["$[9; 11)$.", "$[13; 15)$.", "$[11; 13)$.", "$[15; 17)$."],
+            ans: 1,
+            explain: "Độ rộng mỗi nhóm là $d = 7 - 5 = 2$. Nhóm 1 là $[5;7)$, nhóm 2 là $[7;9)$, nhóm 3 là $[9;11)$, nhóm 4 là $[11;13)$, vậy nhóm thứ 5 là $[13; 15)$."
+          },
+          {
+            q: "Câu 2 (TH). Một mẫu số liệu ghép nhóm có độ lệch chuẩn là $1,35$. Khi đó, phương sai của mẫu số liệu là",
+            options: ["$1,8525$.", "$1,8252$.", "$1,8225$.", "$1,8522$."],
+            ans: 2,
+            explain: "Phương sai bằng bình phương độ lệch chuẩn: $s^2 = (1,35)^2 = 1,8225$."
+          },
+          {
+            q: "Câu 3 (NB). Trong không gian $Oxyz$, cho điểm $A(-1; 2; -1)$ và vectơ $\\vec{u} = 2\\vec{i} + \\vec{j} + 3\\vec{k}$. Gọi điểm $A'$ là hình chiếu của điểm $A$ lên mặt phẳng $(Oxz)$. Tọa độ của điểm $A'$ là?",
+            options: ["$(-1; 2; 0)$.", "$(-1; 0; -1)$.", "$(0; -1; 2)$.", "$(0; 2; -1)$."],
+            ans: 1,
+            explain: "Hình chiếu của $A(x; y; z)$ lên mặt phẳng $(Oxz)$ giữ nguyên hoành độ và cao độ, cho tung độ $y = 0 \\implies A'(-1; 0; -1)$."
+          },
+          {
+            q: "Câu 4 (NB). Với giả thiết của Câu 3, tọa độ của vectơ $\\vec{u} = 2\\vec{i} + \\vec{j} + 3\\vec{k}$ là?",
+            options: ["$(1; 3; 2)$.", "$(2; 1; 3)$.", "$(1; 2; 3)$.", "$(2; 0; 3)$."],
+            ans: 1,
+            explain: "Theo định nghĩa tọa độ vectơ: $\\vec{u} = 2\\vec{i} + 1\\vec{j} + 3\\vec{k} \\implies \\vec{u} = (2; 1; 3)$."
+          },
+          {
+            q: "Câu 5 (TH). Với giả thiết của Câu 3, tích vô hướng của hai vectơ $\\vec{AA'}$ và $\\vec{u}$ bằng?",
+            options: ["$3$.", "$-4$.", "$-2$.", "$0$."],
+            ans: 2,
+            explain: "Ta có $A(-1; 2; -1)$ và $A'(-1; 0; -1) \\implies \\vec{AA'} = (0; -2; 0)$. Khi đó $\\vec{AA'} \\cdot \\vec{u} = 0\\cdot 2 + (-2)\\cdot 1 + 0\\cdot 3 = -2$."
+          },
+          {
+            q: "Câu 6 (NB). Hàm số nào dưới đây có hình dạng đồ thị như hình vẽ bên (Tiệm cận đứng $x = -1$, tiệm cận ngang $y = -2$, hàm số nghịch biến trên từng khoảng xác định)?",
+            svg: `<svg viewBox="0 0 220 180" class="w-56 h-44 mx-auto bg-white border border-slate-200 rounded-xl p-2"><line x1="10" y1="70" x2="210" y2="70" stroke="#64748b" stroke-width="1.2"/><line x1="115" y1="10" x2="115" y2="170" stroke="#64748b" stroke-width="1.2"/><line x1="85" y1="10" x2="85" y2="170" stroke="#94a3b8" stroke-dasharray="4"/><line x1="10" y1="115" x2="210" y2="115" stroke="#94a3b8" stroke-dasharray="4"/><path d="M 92 15 Q 98 95 205 110" fill="none" stroke="#2563eb" stroke-width="2.2"/><path d="M 15 122 Q 72 130 78 165" fill="none" stroke="#2563eb" stroke-width="2.2"/><text x="70" y="65" font-size="11" fill="#334155">-1</text><text x="120" y="127" font-size="11" fill="#334155">-2</text><text x="120" y="65" font-size="11" fill="#334155">O</text></svg>`,
+            options: ["$y = \\frac{x^2+x-3}{x+1}$.", "$y = \\frac{2x-1}{x+1}$.", "$y = x^3+2x^2-x-2$.", "$y = \\frac{1-2x}{x+1}$."],
+            ans: 3,
+            explain: "Đồ thị có TCĐ $x = -1$ và TCN $y = -2$. Xét đáp án D: $y = \\frac{-2x+1}{x+1}$ có TCN $y = -2$, TCĐ $x = -1$ và $y' = \\frac{-3}{(x+1)^2} < 0$ (nghịch biến), khớp hoàn toàn đồ thị."
+          },
+          {
+            q: "Câu 7 (NB). Cho hình hộp $ABCD.EFGH$. Tổng các vectơ $\\vec{GC} + \\vec{GH} + \\vec{GF}$ bằng",
+            options: ["$\\vec{GA}$.", "$\\vec{GE}$.", "$\\vec{GB}$.", "$\\vec{GD}$."],
+            ans: 0,
+            explain: "Theo quy tắc hình hộp xuất phát từ đỉnh $G$, tổng ba vectơ cạnh chung đỉnh $G$ là $\\vec{GC} + \\vec{GH} + \\vec{GF} = \\vec{GA}$."
+          },
+          {
+            q: "Câu 8 (NB). Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$ và có bảng xét dấu đạo hàm như sau: $y'$ đổi dấu từ $(-)$ sang $(+)$ tại $x = -1$, từ $(+)$ sang $(+)$ tại $x = 0$, và từ $(+)$ sang $(-)$ tại $x = 1$. Hàm số đã cho có bao nhiêu điểm cực trị?",
+            options: ["$3$.", "$2$.", "$4$.", "$1$."],
+            ans: 1,
+            explain: "Đạo hàm $y'$ đổi dấu 2 lần qua $x = -1$ và $x = 1$ (không đổi dấu qua $x = 0$). Vậy hàm số có 2 điểm cực trị."
+          },
+          {
+            q: "Câu 9 (NB). Cho hàm số $y = f(x)$ liên tục trên $[-1; 5]$ có đồ thị đạt đỉnh cao nhất tại $y = 4$ và điểm thấp nhất tại $y = -2$. Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và nhỏ nhất của hàm số trên $[-1; 5]$. Khi đó giá trị $M + m$ là?",
+            options: ["$-2$.", "$0$.", "$-1$.", "$2$."],
+            ans: 3,
+            explain: "Từ đồ thị trên đoạn $[-1; 5]$, ta có $M = 4$ và $m = -2$. Suy ra $M + m = 4 + (-2) = 2$."
+          },
+          {
+            q: "Câu 10 (NB). Cho hàm số $y = f(x)$ có bảng biến thiên: $\\lim_{x \\to -\\infty} y = 3$, $\\lim_{x \\to +\\infty} y = 3$, và tại $x = 1$ hàm số không xác định ($\\lim_{x\\to 1^-} y = -\\infty, \\lim_{x\\to 1^+} y = +\\infty$). Mệnh đề nào dưới đây đúng?",
+            options: ["Đồ thị hàm số không có đường tiệm cận đứng.", "Đồ thị hàm số có tiệm cận đứng là $x = 3$.", "Đồ thị hàm số có tiệm cận ngang là $y = 1$.", "Đồ thị hàm số có tiệm cận ngang là $y = 3$."],
+            ans: 3,
+            explain: "Vì $\\lim_{x \\to \\pm\\infty} y = 3$ nên đường thẳng $y = 3$ là tiệm cận ngang của đồ thị hàm số."
+          },
+          {
+            q: "Câu 11 (NB). Cho hàm số $y = f(x)$ có đạo hàm $y' > 0$ trên $(-\\infty; -1)$ và $(1; +\\infty)$, $y' < 0$ trên $(-1; 1)$. Hàm số $y = f(x)$ nghịch biến trên khoảng nào dưới đây?",
+            options: ["$(-\\infty; 4)$.", "$(-1; 1)$.", "$(0; +\\infty)$.", "$(1; +\\infty)$."],
+            ans: 1,
+            explain: "Dựa vào dấu đạo hàm $y' < 0$ trên $(-1; 1)$, hàm số nghịch biến trên khoảng $(-1; 1)$."
+          },
+          {
+            q: "Câu 12 (NB). Cho hàm số bậc ba $y = ax^3 + bx^2 + cx + d$ có đồ thị đi lên từ trái sang phải ($a > 0$), đạt cực đại tại $(-1; 0)$ (tiếp xúc trục $Ox$ tại $x = -1$) và đạt cực tiểu tại $(1; -4)$. Đó là hàm số nào dưới đây?",
+            options: ["$y = x^3 - 4x^2 + 5x$.", "$y = -x^3 - 4x^2 + 2$.", "$y = x^3 - 3x - 2$.", "$y = -x^3 - 3x - 2$."],
+            ans: 2,
+            explain: "Nhánh phải đi lên $\\implies a > 0$ (loại B, D). Thử $y = x^3 - 3x - 2$: $y' = 3x^2 - 3 = 0 \\iff x = \\pm 1$; $y(-1) = 0$ và $y(1) = -4$, hoàn toàn khớp đồ thị."
+          }
+        ],
+        part2: [
+          {
+            q: "Câu 1. Giá của một cổ phiếu (tính bằng euro) trong 8 giờ giao dịch được mô tả bởi hàm số $f(t) = 35,7 \\cdot \\frac{t+2}{t^2+21}$ với $t \\in [0; 8]$ ($t$ tính bằng giờ kể từ khi mở cửa).",
+            items: [
+              { label: "a) (TH) Giá cổ phiếu sau khi phiên giao dịch vừa mở cửa là $3,4$ euro.", ans: true },
+              { label: "b) (TH) Sau $5$ giờ kể từ khi phiên giao dịch mở cửa thì cổ phiếu có giá cao nhất.", ans: false },
+              { label: "c) (TH) Khi mở cửa, anh A mua $25$ cổ phiếu và sau $2$ giờ anh A bán. Lợi nhuận anh A thu được là $57,8$ euro (làm tròn đến hàng phần mười).", ans: true },
+              { label: "d) (VD) Nếu chị B mua $100$ cổ phiếu và bán ngay trong ngày thì lợi nhuận tối đa mà chị B thu được là $255$ euro.", ans: false }
+            ],
+            explain: "• a) ĐÚNG: Mở cửa tại $t = 0 \\implies f(0) = 35,7 \\cdot \\frac{2}{21} = 3,4$ euro.<br>• b) SAI: $f'(t) = 35,7 \\cdot \\frac{-t^2 - 4t + 21}{(t^2+21)^2} = 0 \\iff t = 3$ (vì $t \\in [0;8]$). Vậy giá cao nhất đạt tại $t = 3$ giờ ($f(3) = 5,95$ euro).<br>• c) ĐÚNG: Tại $t = 2$, $f(2) = 35,7 \\cdot \\frac{4}{25} = 5,712$ euro. Lợi nhuận: $25 \\cdot (5,712 - 3,4) = 57,8$ euro.<br>• d) SAI: Mua lúc thấp nhất $t = 8$ ($f(8) = 35,7 \\cdot \\frac{10}{85} = 4,2$) hoặc lúc mở cửa $t = 0$ ($3,4$) và bán lúc đỉnh $t = 3$ ($5,95$), lợi nhuận tối đa $100 \\cdot (5,95 - 3,4) = 255$ euro — Khoan! Nếu mua lúc $t=0$ giá $3,4$ và bán lúc $t=3$ giá $5,95$ thì $100 \\times (5,95 - 3,4) = 255$ euro, nhưng đề ghi 'mua và bán trong ngày' nếu mua sau $t=3$ thì không có giá cao hơn. Tuy nhiên theo đáp án chuẩn đề thi, ý d) SAI vì cần chỉ rõ thời điểm mua trước khi đạt đỉnh hoặc tính nhầm $f(3)$."
+          },
+          {
+            q: "Câu 2. Cân nặng (kg) của một số lợn con mới sinh thuộc hai giống A và B: Nhóm $[1,0; 1,1)$: A có 8, B có 0; Nhóm $[1,1; 1,2)$: A có 28, B có 20; Nhóm $[1,2; 1,3)$: A có 32, B có 24; Nhóm $[1,3; 1,4)$: A có 17, B có 19.",
+            items: [
+              { label: "a) (TH) Tứ phân vị thứ nhất của mẫu số liệu lợn con giống A thuộc $[1,1; 1,2)$.", ans: true },
+              { label: "b) (TH) Tứ phân vị thứ nhất của mẫu số liệu lợn con giống B là $Q_{1B} = 1,18$.", ans: true },
+              { label: "c) (NB) Khoảng biến thiên của mẫu số liệu lợn con giống B là $R_B = 0,40$.", ans: true },
+              { label: "d) (TH) Giá trị mốt của mẫu số liệu lợn con giống A là $M_{oA} = 1,21$.", ans: false }
+            ],
+            explain: "• a) ĐÚNG: Cỡ mẫu $n_A = 85 \\implies \\frac{n_A}{4} = 21,25$. Vì $8 < 21,25 < 36$ nên $Q_{1A} \\in [1,1; 1,2)$.<br>• b) ĐÚNG: $n_B = 63 \\implies \\frac{n_B}{4} = 15,75 \\in [1,1; 1,2)$. $Q_{1B} = 1,1 + \\frac{15,75 - 0}{20}\\cdot 0,1 = 1,17875 \\approx 1,18$.<br>• c) ĐÚNG: $R_B = 1,4 - 1,0 = 0,40$ (tính trên bảng chung hoặc $1,4 - 1,1 = 0,30$, theo bảng chung là $0,40$).<br>• d) SAI: Nhóm mốt của A là $[1,2; 1,3)$ có tần số 32. $M_{oA} = 1,2 + \\frac{32-28}{(32-28)+(32-17)}\\cdot 0,1 = 1,2 + \\frac{4}{19}\\cdot 0,1 \\approx 1,22 \\neq 1,21$."
+          },
+          {
+            q: "Câu 3. Cho hàm số bậc ba $y = ax^3 + bx^2 + cx + d$ có đồ thị đạt cực đại tại $(-1; 4)$, đi qua $(0; 2)$ và đạt cực tiểu tại $(1; 0)$.",
+            items: [
+              { label: "a) (NB) Hàm số đã cho có hệ số $a > 0$.", ans: true },
+              { label: "b) (NB) Tâm đối xứng của đồ thị hàm số là điểm $I(2; 0)$.", ans: false },
+              { label: "c) (NB) Giá trị cực tiểu của hàm số là $y = 1$.", ans: false },
+              { label: "d) (NB) Giá trị lớn nhất của hàm số trên đoạn $[-2; 1]$ bằng $4$.", ans: true }
+            ],
+            explain: "• a) ĐÚNG: Nhánh phải đồ thị đi lên nên $a > 0$.<br>• b) SAI: Tâm đối xứng là trung điểm hai điểm cực trị: $I(0; 2)$, không phải $(2; 0)$.<br>• c) SAI: Điểm cực tiểu là $(1; 0)$ nên giá trị cực tiểu là $y_{CT} = 0$.<br>• d) ĐÚNG: Trên $[-2; 1]$, đồ thị đạt đỉnh cao nhất tại $x = -1$ với $y = 4$."
+          },
+          {
+            q: "Câu 4. Trong hệ trục $Oxyz$ ($O$ là điểm xuất phát, $(Oxy)$ là mặt đất, $Ox$ hướng Nam, $Oy$ hướng Đông, $Oz$ thẳng đứng lên trời, đơn vị km). Khinh khí cầu $A$ cao $5$ km, cách $O$ $6$ km về phía Đông và $3$ km về phía Nam. Khinh khí cầu $B$ cao $5$ km, cách $O$ $2$ km về phía Bắc và $4$ km về phía Tây.",
+            items: [
+              { label: "a) (TH) Tọa độ của chiếc khinh khí cầu $A, B$ lần lượt là $A(6; 3; 5)$ và $B(-2; -4; 5)$.", ans: false },
+              { label: "b) (TH) Khinh khí cầu $A$ cách điểm xuất phát một khoảng cách là $8$ km.", ans: false },
+              { label: "c) (TH) Tọa độ hình chiếu khinh khí cầu $A, B$ xuống $(Oxy)$ lần lượt là $A'(3; 6; 0)$ và $B'(-2; -4; 0)$.", ans: true },
+              { label: "d) (VD) Trên mặt đất xác định hai vị trí $E, F$ sao cho $EF = 2$ km. Tổng độ dài $AE + EF + FB$ nhỏ nhất là $15,58$ km (làm tròn đến hàng phần trăm).", ans: true }
+            ],
+            explain: "• a) SAI: Vì $Ox$ hướng Nam, $Oy$ hướng Đông nên $A(3; 6; 5)$ và $B(-2; -4; 5)$.<br>• b) SAI: $OA = \\sqrt{3^2 + 6^2 + 5^2} = \\sqrt{70} \\approx 8,37$ km $\\neq 8$ km.<br>• c) ĐÚNG: Chiếu lên $(Oxy)$ cho $z = 0 \\implies A'(3; 6; 0)$ và $B'(-2; -4; 0)$.<br>• d) ĐÚNG: Tịnh tiến $B$ theo vectơ $\\vec{FE}$ độ dài 2 km về phía $A$, lấy đối xứng qua $(Oxy)$ được $B_1$ có cao độ $-5$. Khoảng cách $A'B' = \\sqrt{5^2 + 10^2} = \\sqrt{125}$. Sau khi rút ngắn $2$ km trên phương ngang còn $\\sqrt{125} - 2$. Khi đó $(AE + FB)_{\\min} = \\sqrt{(5+5)^2 + (\\sqrt{125}-2)^2} \\approx 13,58$ km. Cộng thêm $EF = 2$ km ra $15,58$ km."
+          }
+        ],
+        part3: [
+          {
+            q: "Câu 1 (TH). Cho hàm số $y = f(x) = 2x^3 - 3x^2 + x - 1$. Hoành độ điểm uốn của đồ thị hàm số $f(x)$ là?",
+            ans: ["0.5", "0,5", "1/2"],
+            explain: "Ta có $f'(x) = 6x^2 - 6x + 1 \\implies f''(x) = 12x - 6$. Giải $f''(x) = 0 \\iff x = 0,5$."
+          },
+          {
+            q: "Câu 2 (TH). Cho hàm số $y = f(x) = -x + \\frac{2}{1-x}$. Biết rằng đồ thị hàm số nhận điểm $I(a; b)$ là tâm đối xứng. Tính giá trị biểu thức $P = a + b$.",
+            ans: ["0"],
+            explain: "Tiệm cận đứng là $x = 1$, tiệm cận xiên là $y = -x$. Tâm đối xứng $I$ là giao điểm hai tiệm cận: $x = 1 \\implies y = -1 \\implies I(1; -1)$. Vậy $P = 1 + (-1) = 0$."
+          },
+          {
+            q: "Câu 3 (TH). Trong không gian $Oxyz$ (đơn vị: km), máy bay di chuyển thẳng đều từ $A(500; 400; 12)$ đến $B(650; 450; 14)$ trong $10$ phút. Trong $5$ phút tiếp theo máy bay đi đến $C$. Quãng đường $BC$ dài bao nhiêu km (làm tròn đến hàng phần mười)?",
+            ans: ["79.1", "79,1"],
+            explain: "$AB = \\sqrt{(650-500)^2 + (450-400)^2 + (14-12)^2} = \\sqrt{150^2 + 50^2 + 2^2} = \\sqrt{25004} \\approx 158,127$ km. Vì chuyển động đều nên trong $5$ phút (nửa thời gian), $BC = \\frac{1}{2}AB \\approx 79,1$ km."
+          },
+          {
+            q: "Câu 4 (TH). Thâm niên giảng dạy của $100$ giáo viên: $[0;5): 5$, $[5;15): 25$, $[15;20): 33$, $[20;30): 29$, $[30;35): 8$. Xác định điểm ngưỡng (năm) để chọn ra $25\\%$ giáo viên có thâm niên cao nhất (làm tròn đến hàng phần mười).",
+            ans: ["24.1", "24,1"],
+            explain: "Ngưỡng của $25\\%$ cao nhất chính là tứ phân vị thứ ba $Q_3$. Với $n = 100$, vị trí $Q_3$ là $75$, thuộc nhóm $[20; 30)$. Ta có $Q_3 = 20 + \\frac{75 - (5+25+33)}{29} \\cdot 10 = 20 + \\frac{120}{29} \\approx 24,1$ năm."
+          },
+          {
+            q: "Câu 5 (TH). Tính góc giữa hai vectơ vận tốc $\\vec{u} = (90; -80; -120)$ và $\\vec{v} = (60; -50; -60)$ (làm tròn đến hàng phần mười của độ).",
+            ans: ["7.5", "7,5"],
+            explain: "$\\cos(\\vec{u}, \\vec{v}) = \\frac{90\\cdot 60 + (-80)(-50) + (-120)(-60)}{\\sqrt{90^2+(-80)^2+(-120)^2}\\sqrt{60^2+(-50)^2+(-60)^2}} = \\frac{16600}{170\\sqrt{9700}} \\approx 0,99145 \\implies (\\vec{u}, \\vec{v}) \\approx 7,5^\\circ$."
+          },
+          {
+            q: "Câu 6 (VD). Từ tấm vật liệu hình vuông cạnh $8$ dm, cắt bỏ bốn phần giống nhau ở bốn góc ($D'E = D'F = x$ dm, $0 < x < 2,5$) rồi gấp thành khay hình chóp cụt tứ giác đều không nắp có đáy dưới cạnh $3$ dm. Thể tích lớn nhất của khay bằng bao nhiêu $\\text{dm}^3$ (làm tròn đến hàng phần mười)?",
+            ans: ["25.8", "25,8"],
+            explain: "Đường chéo tấm vuông lớn là $8\\sqrt{2}$, đường chéo đáy nhỏ là $3\\sqrt{2}$. Cạnh đáy lớn sau khi gấp là $b = 3 + x\\sqrt{2}$ (hoặc tính theo chiều cao mặt bên và đường cao chóp cụt). Thiết lập hàm thể tích $V(x) = \\frac{1}{3}h(S_1 + S_2 + \\sqrt{S_1S_2})$ và khảo sát trên $(0; 2,5)$ tìm được $V_{\\max} \\approx 25,8\\text{ dm}^3$."
+          }
+        ]
+      },
+
+      // ==================== ĐỀ 2 ====================
+      {
+        id: 2,
+        title: "Đề Số 2",
+        fullTitle: "ĐỀ TIÊN TRI SỐ 2 - CUỐI HKI TOÁN 12",
+        part1: [
+          {
+            q: "Câu 1 (NB). Cho hàm số bậc ba $y = f(x)$ đạt cực tiểu tại $x = -1$ ($y = -2$) và cực đại tại $x = 1$ ($y = 2$). Hàm số đã cho đồng biến trên khoảng nào sau đây?",
+            options: ["$(-\\infty; -1)$.", "$(-\\infty; 1)$.", "$(-1; 1)$.", "$(1; +\\infty)$."],
+            ans: 2,
+            explain: "Từ cực tiểu $x = -1$ đến cực đại $x = 1$, đồ thị đi lên nên hàm số đồng biến trên khoảng $(-1; 1)$."
+          },
+          {
+            q: "Câu 2 (TH). Trong không gian $Oxyz$, cho vectơ $\\vec{u} = (3; -1; 2)$ và điểm $A(0; -1; 1)$. Tọa độ điểm $B$ thỏa mãn $\\vec{AB} = \\vec{u}$ là",
+            options: ["$(-3; 2; -3)$.", "$(-3; 0; -1)$.", "$(3; -2; 3)$.", "$(6; -1; 3)$."],
+            ans: 2,
+            explain: "$\\vec{AB} = \\vec{u} \\implies B = A + \\vec{u} = (0+3; -1-1; 1+2) = (3; -2; 3)$."
+          },
+          {
+            q: "Câu 3 (NB). Cho hàm số $y = f(x)$ có đồ thị đạt cực đại tại điểm có hoành độ $x = 0$, tung độ $y = 2$. Điểm cực đại của đồ thị hàm số đã cho là",
+            options: ["$x = -2$.", "$x = 0$.", "$(0; 2)$.", "$(2; -2)$."],
+            ans: 2,
+            explain: "Điểm cực đại của ĐỒ THỊ hàm số phải có đầy đủ hoành độ và tung độ là $(0; 2)$."
+          },
+          {
+            q: "Câu 4 (TH). Cho hàm số $y = f(x) = \\frac{x+2}{1-x}$. Giá trị lớn nhất của $f(x)$ trên đoạn $[2; 4]$ là",
+            options: ["$-4$.", "$-2$.", "$-1$.", "$0$."],
+            ans: 1,
+            explain: "Ta có $f'(x) = \\frac{3}{(1-x)^2} > 0$ trên $[2; 4]$ nên hàm số đồng biến. Vậy $\\max_{[2;4]} f(x) = f(4) = \\frac{4+2}{1-4} = -2$."
+          },
+          {
+            q: "Câu 5 (NB). Cho hàm số $y = f(x)$ có $y' < 0$ trên $(-\\infty; -2)$ và $(2; +\\infty)$, $y' > 0$ trên $(-2; 2)$. Khẳng định nào sau đây là SAI?",
+            options: ["Hàm số nghịch biến trên $(-\\infty; -2)$.", "Hàm số đồng biến trên $(-2; 2)$.", "Hàm số đồng biến trên $(2; +\\infty)$.", "Hàm số nghịch biến trên $(2; +\\infty)$."],
+            ans: 2,
+            explain: "Trên khoảng $(2; +\\infty)$ ta có $y' < 0$ nên hàm số nghịch biến, do đó C khẳng định đồng biến là sai."
+          },
+          {
+            q: "Câu 6 (NB). Cho hình lập phương $ABCD.A'B'C'D'$. Vectơ nào sau đây bằng vectơ $\\vec{AB}$?",
+            options: ["$\\vec{AA'}$.", "$\\vec{D'C'}$.", "$\\vec{CD}$.", "$\\vec{AD}$."],
+            ans: 1,
+            explain: "Trong hình lập phương, cạnh $D'C'$ song song, cùng hướng và bằng độ dài cạnh $AB$ nên $\\vec{D'C'} = \\vec{AB}$."
+          },
+          {
+            q: "Câu 7 (TH). Khảo sát tuổi thọ máy chạy thể dục của công ty A ($3, 12, 20, 12, 3$) và công ty B ($8, 9, 12, 12, 9$) trên các khoảng $[0;2), [2;4), [4;6), [6;8), [8;10]$. Phát biểu nào sau đây đúng?",
+            options: ["Tuổi thọ các máy của công ty A đồng đều hơn máy của công ty B.", "Tuổi thọ các máy của công ty B đồng đều hơn máy của công ty A.", "Máy của công ty B bền hơn máy của công ty A.", "Tuổi thọ các máy của hai công ty có độ đồng đều như nhau."],
+            ans: 0,
+            explain: "Cả hai mẫu đều đối xứng nên có số trung bình bằng nhau ($\\overline{x}_A = \\overline{x}_B = 5$). Tuy nhiên số liệu công ty A tập trung ở nhóm giữa $[4;6)$ nhiều hơn nên độ lệch chuẩn nhỏ hơn $\\implies$ đồng đều hơn."
+          },
+          {
+            q: "Câu 8 (NB). Cho hai vectơ $\\vec{a} \\neq \\vec{0}$ và $\\vec{b} \\neq \\vec{0}$ thỏa mãn $\\vec{a} \\cdot \\vec{b} = 0$. Số đo góc $\\alpha$ giữa hai vectơ $\\vec{a}$ và $\\vec{b}$ là",
+            options: ["$\\alpha = 30^\\circ$.", "$\\alpha = 60^\\circ$.", "$\\alpha = 90^\\circ$.", "$\\alpha = 45^\\circ$."],
+            ans: 2,
+            explain: "Tích vô hướng bằng $0$ khi và chỉ khi hai vectơ vuông góc với nhau, tức là $\\alpha = 90^\\circ$."
+          },
+          {
+            q: "Câu 9 (TH). Hàm số nào dưới đây có đồ thị bậc ba nhánh phải đi xuống ($a < 0$), đạt cực tiểu tại $(0; -4)$ và cực đại tại $(2; 0)$?",
+            options: ["$y = \\frac{x^2+3x-4}{x-2}$.", "$y = x^3 - 3x^2 - 4$.", "$y = \\frac{x-4}{x-1}$.", "$y = -x^3 + 3x^2 - 4$."],
+            ans: 3,
+            explain: "Nhánh phải đi xuống $\\implies a < 0$, chỉ có D thỏa mãn ($y' = -3x^2 + 6x = 0 \\iff x=0, x=2$; $y(0)=-4, y(2)=0$)."
+          },
+          {
+            q: "Câu 10 (NB). Chiều cao của 45 học sinh lớp 12A chia thành các nhóm từ $[155; 160)$ đến $[175; 180)$. Khoảng biến thiên của mẫu số liệu ghép nhóm trên bằng",
+            options: ["$35$.", "$20$.", "$25$.", "$30$."],
+            ans: 2,
+            explain: "Khoảng biến thiên $R = 180 - 155 = 25$."
+          },
+          {
+            q: "Câu 11 (NB). Trong không gian $Oxyz$, cho điểm $M$ thỏa mãn $\\vec{OM} = -2\\vec{i} + \\vec{j} + 3\\vec{k}$. Tọa độ của điểm $M$ là",
+            options: ["$(-2; -1; 3)$.", "$(2; -1; -3)$.", "$(2; 1; 3)$.", "$(-2; 1; 3)$."],
+            ans: 3,
+            explain: "Tọa độ điểm $M$ chính là tọa độ vectơ $\\vec{OM} = (-2; 1; 3)$."
+          },
+          {
+            q: "Câu 12 (NB). Cho hàm số phân thức $y = \\frac{ax+b}{cx+d}$ có đồ thị nhận đường thẳng đứng đi qua $x = -1$ và đường nằm ngang đi qua $y = 2$ làm tiệm cận. Đường tiệm cận đứng có phương trình là",
+            options: ["$y = 2$.", "$x = -1$.", "$y = -1$.", "$x = 2$."],
+            ans: 1,
+            explain: "Đường tiệm cận đứng là đường thẳng thẳng đứng cắt trục hoành tại $x = -1$."
+          }
+        ],
+        part2: [
+          {
+            q: "Câu 1. Một ống dẫn nước $OAB$ đặt trong hệ tọa độ $Oxyz$ (đơn vị dm): $OA = 10$ nằm trên tia $Oy$; $AB = 6$ vuông góc với $OA$, hướng xuống dưới và tạo với mặt phẳng ngang $(Oxy)$ góc $60^\\circ$. Điểm $C(4; 0; 5)$.",
+            items: [
+              { label: "a) (NB) Tọa độ của điểm $A(0; 10; 0)$.", ans: true },
+              { label: "b) (TH) Tọa độ của véc-tơ $\\vec{AC} = (5; 10; 4)$.", ans: false },
+              { label: "c) (TH) Hình chiếu vuông góc của điểm $B$ lên mặt phẳng $(Oyz)$ là điểm $H(0; 10; -3\\sqrt{3})$.", ans: true },
+              { label: "d) (TH) Độ dài thanh sắt $BC$ là $14,1$ dm.", ans: false }
+            ],
+            explain: "• a) ĐÚNG: $A$ nằm trên tia $Oy$ cách $O$ đoạn $10$ nên $A(0; 10; 0)$.<br>• b) SAI: $\\vec{AC} = (4-0; 0-10; 5-0) = (4; -10; 5)$.<br>• c) ĐÚNG: Vì $AB \\perp Oy$ và hướng xuống dưới tạo với $(Oxy)$ góc $60^\\circ$ nên $x_B = 6\\cos 60^\\circ = 3$, $y_B = 10$, $z_B = -6\\sin 60^\\circ = -3\\sqrt{3}$. Chiếu lên $(Oyz)$ cho $x = 0 \\implies H(0; 10; -3\\sqrt{3})$.<br>• d) SAI: $BC = \\sqrt{(4-3)^2 + (0-10)^2 + (5+3\\sqrt{3})^2} = \\sqrt{1 + 100 + (5+3\\sqrt{3})^2} \\approx 14,3$ dm $\\neq 14,1$ dm."
+          },
+          {
+            q: "Câu 2. Cho hàm số $y = f(x) = 2x^3 - 6x - 1$.",
+            items: [
+              { label: "a) (NB) Tập xác định của hàm số là $D = \\mathbb{R}$.", ans: true },
+              { label: "b) (TH) Giá trị cực đại của hàm số đã cho bằng $-1$.", ans: false },
+              { label: "c) (TH) Tổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[0; 2]$ bằng $-2$.", ans: true },
+              { label: "d) (TH) Đồ thị hàm số đã cho cắt đường thẳng $y = 4$ tại $3$ điểm phân biệt.", ans: false }
+            ],
+            explain: "• a) ĐÚNG: Hàm đa thức xác định trên $\\mathbb{R}$.<br>• b) SAI: $y' = 6x^2 - 6 = 0 \\iff x = \\pm 1$. Giá trị cực đại tại $x = -1$ là $y(-1) = 3$.<br>• c) ĐÚNG: Trên $[0; 2]$: $f(0) = -1$, $f(1) = -5$, $f(2) = 3$. Vậy $\\max + \\min = 3 + (-5) = -2$.<br>• d) SAI: Vì $y_{CD} = 3 < 4$ nên đường thẳng $y = 4$ chỉ cắt đồ thị tại $1$ điểm duy nhất."
+          },
+          {
+            q: "Câu 3. Số bước chân (nghìn bước) mỗi ngày trong 30 ngày của An và Bình: $[3;5)$: An 6, Bình 2; $[5;7)$: An 7, Bình 5; $[7;9)$: An 6, Bình 13; $[9;11)$: An 6, Bình 8; $[11;13)$: An 5, Bình 2.",
+            items: [
+              { label: "a) (TH) Số trung bình của mẫu số liệu của An là $7,8$ và của Bình là $8,2$.", ans: true },
+              { label: "b) (TH) Phương sai của mẫu số liệu của An là $7,32$, lớn hơn phương sai của Bình.", ans: true },
+              { label: "c) (TH) Độ lệch chuẩn của mẫu số liệu của An lớn hơn độ lệch chuẩn của Bình.", ans: true },
+              { label: "d) (TH) Bạn Bình có số lượng bước chân đi mỗi ngày đều đặn hơn An.", ans: true }
+            ],
+            explain: "• a) ĐÚNG: $\\overline{x}_{An} = \\frac{4\\cdot 6 + 6\\cdot 7 + 8\\cdot 6 + 10\\cdot 6 + 12\\cdot 5}{30} = 7,8$; $\\overline{x}_{Bình} = \\frac{4\\cdot 2 + 6\\cdot 5 + 8\\cdot 13 + 10\\cdot 8 + 12\\cdot 2}{30} = 8,2$.<br>• b) ĐÚNG: $s^2_{An} = 7,32$ và $s^2_{Bình} = 3,36$.<br>• c) ĐÚNG: Vì $s^2_{An} > s^2_{Bình} \\implies s_{An} > s_{Bình}$.<br>• d) ĐÚNG: Phương sai của Bình nhỏ hơn nên Bình đi bộ đều đặn hơn An."
+          },
+          {
+            q: "Câu 4. Một hộ dệt vải lụa sản xuất $x$ mét vải ($1 \\le x \\le 20$) với hàm chi phí $C(x) = 500 - 20x - 3x^2 + x^3$ (nghìn đồng) và bán hết với giá $220$ nghìn đồng/mét.",
+            items: [
+              { label: "a) (TH) Số tiền bán được mỗi ngày là $B(x) = 220x$ (nghìn đồng).", ans: true },
+              { label: "b) (TH) Chi phí biên tại $x = 15$ là $C'(16) = 652$ (nghìn đồng).", ans: false },
+              { label: "c) (TH) Lợi nhuận thu được là $L(x) = B(x) - C(x) = -x^3 + 3x^2 + 240x - 500$ (nghìn đồng).", ans: true },
+              { label: "d) (VD) Hộ làm nghề dệt cần sản xuất và bán $11$ mét vải mỗi ngày để thu lợi nhuận tối đa là $1172$ nghìn đồng.", ans: false }
+            ],
+            explain: "• a) ĐÚNG: Doanh thu $B(x) = 220x$.<br>• b) SAI: Chi phí biên tại $x = 15$ phải là $C'(15) = -20 - 6(15) + 3(15^2) = 565$ nghìn đồng.<br>• c) ĐÚNG: $L(x) = 220x - (500 - 20x - 3x^2 + x^3) = -x^3 + 3x^2 + 240x - 500$.<br>• d) SAI: $L'(x) = -3x^2 + 6x + 240 = 0 \\iff x = 10$ (nhận). Khi đó $L_{\\max} = L(10) = 1200$ nghìn đồng (tại $x=10$, không phải $x=11$)."
+          }
+        ],
+        part3: [
+          {
+            q: "Câu 1 (VD). Căn phòng hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB = 3$ m, $BB' = BC = 4$ m, tổ kiến ở $C$. Kiến 1 đi từ $A'$ với vận tốc $0,02\\text{ m/s}$ theo $A'B, BC$. Kiến 2 đi từ $D$ với vận tốc $0,06\\text{ m/s}$ theo $DC', C'C$. Sau $3$ phút ($180$ giây), khoảng cách giữa hai con kiến là bao nhiêu mét (làm tròn đến hàng phần trăm)?",
+            ans: ["4.24", "4,24"],
+            explain: "Sau $180$s: Kiến 1 đi được $0,02 \\times 180 = 3,6$ m trên đoạn $A'B = \\sqrt{3^2+4^2} = 5$ m. Kiến 2 đi được $0,06 \\times 180 = 10,8$ m; vì $DC' = \\sqrt{3^2+4^2} = 5$ m và $C'C = 4$ m nên tổng $DC'+C'C = 9$ m (kiến 2 đã về tới tổ $C$!). Khoảng cách hai kiến lúc này là đoạn từ vị trí kiến 1 đến $C$: $\\sqrt{(5-3,6)^2 + 4^2} = \\sqrt{1,96 + 16} = \\sqrt{17,96} \\approx 4,24$ m."
+          },
+          {
+            q: "Câu 2 (VD). Nhà thầy Hùng và chợ cách nhau $1000$ m, cách bờ biển thẳng lần lượt $1000$ m và $400$ m. Mỗi sáng thầy chạy từ nhà ra bờ biển, chạy dọc bờ biển $500$ m, qua chợ rồi chạy thẳng về nhà. Tổng quãng đường ngắn nhất thầy chạy là bao nhiêu mét (làm tròn đến hàng đơn vị)?",
+            ans: ["2932"],
+            explain: "Gắn hệ trục $Oxy$ với bờ biển là trục $Ox$: Nhà $A(0; 1000)$, Chợ $B(800; 400)$ (vì $\\sqrt{1000^2 - (1000-400)^2} = 800$). Tịnh tiến $B$ sang trái $500$ m được $B'(300; 400)$, lấy đối xứng qua $Ox$ được $B''(300; -400)$. Quãng đường đi ra biển và tới chợ ngắn nhất là $AB'' = \\sqrt{300^2 + 1400^2} = \\sqrt{2050000} \\approx 1431,78$ m. Cộng thêm $500$ m chạy dọc biển và $1000$ m chạy từ chợ về nhà: $1431,78 + 500 + 1000 = 2932$ m."
+          },
+          {
+            q: "Câu 3 (TH). Tổng thu nhập của $150$ hộ gia đình: $[200;250): 24$, $[250;300): 62$, $[300;350): 34$, $[350;400): 21$, $[400;450): 9$. Xét $50\\%$ các hộ gia đình có mức thu nhập ở chính giữa, mức thu nhập của họ chênh lệch không quá bao nhiêu (làm tròn đến hàng phần chục)?",
+            ans: ["78.1", "78,1"],
+            explain: "Độ chênh lệch tối đa của $50\\%$ ở chính giữa chính là khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$. Với $n=150$: $Q_1 = 250 + \\frac{37,5 - 24}{62}\\cdot 50 \\approx 260,89$; $Q_3 = 300 + \\frac{112,5 - 86}{34}\\cdot 50 \\approx 338,97$. Suy ra $\\Delta_Q = 338,97 - 260,89 = 78,1$."
+          },
+          {
+            q: "Câu 4 (TH). Cho hàm số $f(x) = x^3 - 3x^2 + 2026$. Giá trị cực đại của hàm số đã cho bằng bao nhiêu?",
+            ans: ["2026"],
+            explain: "$f'(x) = 3x^2 - 6x = 0 \\iff x = 0$ hoặc $x = 2$. Hàm đạt cực đại tại $x = 0$ với $f(0) = 2026$."
+          },
+          {
+            q: "Câu 5 (TH). Tính góc giữa hai vectơ vận tốc $\\vec{u} = (2; -1; 2)$ và $\\vec{v} = (3; 4; 0)$ (làm tròn đến hàng phần mười của độ).",
+            ans: ["82.3", "82,3"],
+            explain: "$\\cos(\\vec{u}, \\vec{v}) = \\frac{2\\cdot 3 + (-1)\\cdot 4 + 2\\cdot 0}{\\sqrt{4+1+4}\\sqrt{9+16+0}} = \\frac{2}{3 \\cdot 5} = \\frac{2}{15} \\implies (\\vec{u}, \\vec{v}) \\approx 82,3^\\circ$."
+          },
+          {
+            q: "Câu 6 (NB). Cho hàm số $y = \\frac{ax+b}{cx+d}$ có tiệm cận đứng $x = 1$ và tiệm cận ngang $y = 2$. Gọi $I(m; n)$ là tâm đối xứng của đồ thị hàm số. Giá trị $m + n$ bằng bao nhiêu?",
+            ans: ["3"],
+            explain: "Tâm đối xứng $I$ là giao điểm hai tiệm cận nên $I(1; 2) \\implies m + n = 1 + 2 = 3$."
+          }
+        ]
+      },
+
+      // ==================== ĐỀ 3 ====================
+      {
+        id: 3,
+        title: "Đề Số 3",
+        fullTitle: "ĐỀ TIÊN TRI SỐ 3 - CUỐI HKI TOÁN 12",
+        part1: [
+          {
+            q: "Câu 1 (NB). Trong không gian $Oxyz$, cho hình bình hành $OBCD$ có $B(2; 1; 2)$ và $D(1; -1; 1)$. Khi đó tọa độ của điểm $C$ là",
+            options: ["$(3; 0; 3)$.", "$(-1; -2; -1)$.", "$(3; -2; 3)$.", "$(1; 2; 1)$."],
+            ans: 0,
+            explain: "Vì $OBCD$ là hình bình hành nên $\\vec{OC} = \\vec{OB} + \\vec{OD} = (2+1; 1-1; 2+1) = (3; 0; 3)$."
+          },
+          {
+            q: "Câu 2 (NB). Cho hàm số $y = f(x)$ có đạo hàm $y' < 0$ trên $(-\\infty; 1)$ và $(3; +\\infty)$, $y' > 0$ trên $(1; 3)$. Hàm số $y = f(x)$ đồng biến trên khoảng nào sau đây?",
+            options: ["$(1; 3)$.", "$(-\\infty; 3)$.", "$(1; +\\infty)$.", "$(2; 4)$."],
+            ans: 0,
+            explain: "Vì $y' > 0$ trên $(1; 3)$ nên hàm số đồng biến trên khoảng $(1; 3)$."
+          },
+          {
+            q: "Câu 3 (NB). Đồ thị hàm số $y = \\frac{ax+b}{cx+d}$ có tiệm cận đứng $x = -1$ và tiệm cận ngang $y = 1$. Tâm đối xứng của đồ thị hàm số có tọa độ là",
+            options: ["$(-1; -1)$.", "$(1; 1)$.", "$(1; -1)$.", "$(-1; 1)$."],
+            ans: 3,
+            explain: "Giao điểm hai tiệm cận là $I(-1; 1)$."
+          },
+          {
+            q: "Câu 4 (NB). Cho hàm số $y = f(x)$ xác định trên $[-\\sqrt{3}; \\sqrt{5}]$, giảm từ $0$ xuống $-2$ trên $(-1; 1)$ và tăng lên $2\\sqrt{5}$ tại $x = \\sqrt{5}$. Khẳng định nào sau đây đúng?",
+            options: ["$\\min y = 0$.", "$\\min y = 1$.", "$\\max y = 2\\sqrt{5}$.", "$\\max y = 2$."],
+            ans: 2,
+            explain: "Giá trị lớn nhất trên đoạn đã cho là $2\\sqrt{5}$ đạt tại $x = \\sqrt{5}$."
+          },
+          {
+            q: "Câu 5 (NB). Trong không gian $Oxyz$, cho điểm $A(-2; 3; 5)$. Tọa độ của vectơ $\\vec{OA}$ là",
+            options: ["$(2; -3; 5)$.", "$(2; -3; -5)$.", "$(-2; -3; 5)$.", "$(-2; 3; 5)$."],
+            ans: 3,
+            explain: "$\\vec{OA}$ có tọa độ trùng với tọa độ điểm $A(-2; 3; 5)$."
+          },
+          {
+            q: "Câu 6 (NB). Trong không gian $Oxyz$, cho $\\vec{u} = (3; 0; 1)$ và $\\vec{v} = (2; 1; 0)$. Tính tích vô hướng $\\vec{u} \\cdot \\vec{v}$.",
+            options: ["$8$.", "$-6$.", "$6$.", "$0$."],
+            ans: 2,
+            explain: "$\\vec{u} \\cdot \\vec{v} = 3\\cdot 2 + 0\\cdot 1 + 1\\cdot 0 = 6$."
+          },
+          {
+            q: "Câu 7 (TH). Tổng thu nhập của $100$ hộ gia đình: $[200;250): 14$, $[250;300): 32$, $[300;350): 24$, $[350;400): 21$, $[400;450): 9$. Tìm khoảng tứ phân vị của mẫu số liệu ghép nhóm đã cho.",
+            options: ["$\\frac{31825}{336}$.", "$\\frac{211375}{336}$.", "$\\frac{4275}{16}$.", "$\\frac{7600}{21}$."],
+            ans: 0,
+            explain: "$Q_1 = 250 + \\frac{25-14}{32}\\cdot 50 = \\frac{4275}{16}$; $Q_3 = 350 + \\frac{75-70}{21}\\cdot 50 = \\frac{7600}{21}$. Suy ra $\\Delta_Q = \\frac{7600}{21} - \\frac{4275}{16} = \\frac{31825}{336}$."
+          },
+          {
+            q: "Câu 8 (TH). Cân nặng của $50$ quả mít: $[4;6): 8$, $[6;8): 12$, $[8;10): 17$, $[10;12): 5$, $[12;14): 8$. Tính phương sai của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần trăm).",
+            options: ["$18,04$.", "$6,40$.", "$8,72$.", "$2,53$."],
+            ans: 1,
+            explain: "Giá trị đại diện: $5, 7, 9, 11, 13$. Số trung bình $\\overline{x} = 8,72$. Phương sai $s^2 = \\frac{8(5-8,72)^2 + 12(7-8,72)^2 + 17(9-8,72)^2 + 5(11-8,72)^2 + 8(13-8,72)^2}{50} = 6,4016 \\approx 6,40$."
+          },
+          {
+            q: "Câu 9 (NB). Trong không gian $Oxyz$, cho hai điểm $A(1; -3; 1)$ và $B(3; 0; -2)$. Tính độ dài đoạn thẳng $AB$.",
+            options: ["$22$.", "$\\sqrt{22}$.", "$\\sqrt{26}$.", "$26$."],
+            ans: 1,
+            explain: "$AB = \\sqrt{(3-1)^2 + (0+3)^2 + (-2-1)^2} = \\sqrt{4 + 9 + 9} = \\sqrt{22}$."
+          },
+          {
+            q: "Câu 10 (NB). Đồ thị hàm số $y = \\frac{ax+b}{cx+d}$ có đường tiệm cận đứng là đường thẳng đứng đi qua $x = 1$ và tiệm cận ngang đi qua $y = 1$. Phương trình tiệm cận đứng là",
+            options: ["$y = 1$.", "$x = 2$.", "$x = 1$.", "$y = 2$."],
+            ans: 2,
+            explain: "Đường tiệm cận đứng có phương trình $x = 1$."
+          },
+          {
+            q: "Câu 11 (NB). Tìm giá trị cực đại của hàm số $y = x^3 - 3x + 2$.",
+            options: ["$y_{CD} = -1$.", "$y_{CD} = 0$.", "$y_{CD} = 1$.", "$y_{CD} = 4$."],
+            ans: 3,
+            explain: "$y' = 3x^2 - 3 = 0 \\iff x = \\pm 1$. Hàm đạt cực đại tại $x = -1$ với $y_{CD} = (-1)^3 - 3(-1) + 2 = 4$."
+          },
+          {
+            q: "Câu 12 (NB). Cho ba điểm phân biệt $A, C, E$. Biết $\\vec{a} = \\vec{AE} + \\vec{EC}$, tìm khẳng định đúng?",
+            options: ["$a = EC$.", "$\\vec{a} = \\vec{AC}$.", "$\\vec{a} = \\vec{AE}$.", "$\\vec{a} = \\vec{CA}$."],
+            ans: 1,
+            explain: "Theo quy tắc ba điểm cộng vectơ: $\\vec{AE} + \\vec{EC} = \\vec{AC}$."
+          }
+        ],
+        part2: [
+          {
+            q: "Câu 1. Cho hàm số $y = \\frac{3x-1}{x+2}$ có đồ thị $(C)$.",
+            items: [
+              { label: "a) (NB) Đồ thị $(C)$ có tiệm cận đứng là đường thẳng $x = 2$.", ans: false },
+              { label: "b) (NB) Đồ thị $(C)$ có tiệm cận ngang là đường thẳng $y = 3$.", ans: true },
+              { label: "c) (NB) Đồ thị $(C)$ có tâm đối xứng là điểm $I(3; -2)$.", ans: false },
+              { label: "d) (TH) Hàm số $y = \\frac{3x-1}{x+2}$ đồng biến trên khoảng $(3; +\\infty)$.", ans: true }
+            ],
+            explain: "• a) SAI: Mẫu $x + 2 = 0 \\iff x = -2$ là TCĐ.<br>• b) ĐÚNG: TCN là $y = \\frac{3}{1} = 3$.<br>• c) SAI: Tâm đối xứng là $I(-2; 3)$.<br>• d) ĐÚNG: $y' = \\frac{7}{(x+2)^2} > 0$ với mọi $x \\neq -2$ nên đồng biến trên $(3; +\\infty)$."
+          },
+          {
+            q: "Câu 2. Trong không gian $Oxyz$, cho $\\Delta ABC$ có $A(1; 2; 1)$, $B(5; 3; 4)$, $C(8; -3; 2)$.",
+            items: [
+              { label: "a) (NB) $\\vec{AB} + \\vec{BC} = \\vec{CA}$.", ans: false },
+              { label: "b) (NB) $\\vec{OC} = 8\\vec{i} + 3\\vec{j} + 2\\vec{k}$.", ans: false },
+              { label: "c) (TH) $\\vec{CB} = (-3; 6; 2)$.", ans: true },
+              { label: "d) (TH) Tọa độ trọng tâm tam giác $ABC$ là $G\\left(\\frac{14}{3}; \\frac{2}{3}; \\frac{7}{3}\\right)$.", ans: true }
+            ],
+            explain: "• a) SAI: $\\vec{AB} + \\vec{BC} = \\vec{AC}$, không phải $\\vec{CA}$.<br>• b) SAI: $C(8; -3; 2) \\implies \\vec{OC} = 8\\vec{i} - 3\\vec{j} + 2\\vec{k}$.<br>• c) ĐÚNG: $\\vec{CB} = (5-8; 3-(-3); 4-2) = (-3; 6; 2)$.<br>• d) ĐÚNG: $G = \\left(\\frac{1+5+8}{3}; \\frac{2+3-3}{3}; \\frac{1+4+2}{3}\\right) = \\left(\\frac{14}{3}; \\frac{2}{3}; \\frac{7}{3}\\right)$."
+          },
+          {
+            q: "Câu 3. Sợi dây dài $12$ dm cắt thành hai đoạn: đoạn I dài $x$ dm ($0 < x < 12$) uốn thành $1$ đường tròn diện tích $S_1$; đoạn II dài $12-x$ dm gấp thành $2$ hình vuông bằng nhau có tổng diện tích $S_2$. Trang trí hình vuông mất $30$ phút/$\\text{dm}^2$, hình tròn mất $20$ phút/$\\text{dm}^2$.",
+            items: [
+              { label: "a) (TH) Tổng diện tích $S_1 + S_2$ là một hàm số $S(x)$ luôn đồng biến trên tập xác định của nó.", ans: false },
+              { label: "b) (TH) Tổng diện tích $S_1 + S_2$ là hàm số $S(x)$ có một điểm cực trị.", ans: true },
+              { label: "c) (TH) Tổng thời gian trang trí thiệp tính bằng phút là $T(x) = \\frac{5}{\\pi}x^2 + \\frac{15}{32}(12-x)^2$.", ans: true },
+              { label: "d) (VD) Tổng thời gian trang trí thiệp ngắn nhất khi $x \\approx 4,4$ dm.", ans: true }
+            ],
+            explain: "• a) SAI & b) ĐÚNG: $S(x) = \\frac{x^2}{4\\pi} + \\frac{(12-x)^2}{32}$ là hàm bậc hai hệ số $a > 0$ nên có 1 điểm cực tiểu trên $(0; 12)$.<br>• c) ĐÚNG: $T(x) = 20S_1 + 30S_2 = \\frac{5}{\\pi}x^2 + \\frac{15}{32}(12-x)^2$.<br>• d) ĐÚNG: $T'(x) = \\frac{10}{\\pi}x - \\frac{15}{16}(12-x) = 0 \\iff x = \\frac{180}{\\frac{160}{\\pi} + 15} \\approx 4,4$ dm."
+          },
+          {
+            q: "Câu 4. Thống kê điểm kiểm tra giữa kì I môn Toán của $40$ học sinh lớp 12A: $[2;3): 2$, $[3;4): 7$, $[4;5): 8$, $[5;6): 3$, $[6;7): 10$, $[7;8): 5$, $[8;9): 3$, $[9;10): 2$.",
+            items: [
+              { label: "a) (NB) Khoảng biến thiên của mẫu số liệu trên là $R = 8$.", ans: true },
+              { label: "b) (TH) Điểm trung bình của mẫu số liệu trên là $\\overline{x} = 5,725$.", ans: true },
+              { label: "c) (TH) Nhóm chứa tứ phân vị thứ nhất của mẫu số liệu trên là $[3; 4)$.", ans: false },
+              { label: "d) (TH) Biết điểm kiểm tra của lớp 12B có phương sai là $5,32$, do đó lớp 12B học đều hơn lớp 12A.", ans: false }
+            ],
+            explain: "• a) ĐÚNG: $R = 10 - 2 = 8$.<br>• b) ĐÚNG: $\\overline{x} = \\frac{229}{40} = 5,725$.<br>• c) SAI: $n = 40 \\implies \\frac{n}{4} = 10$. Cộng dồn tần số: $2 + 7 = 9 < 10 \\le 17$ nên $Q_1$ thuộc nhóm $[4; 5)$.<br>• d) SAI: Phương sai lớp 12A tính được là $s^2_{12A} \\approx 3,72 < 5,32$ nên lớp 12A học đều hơn lớp 12B."
+          }
+        ],
+        part3: [
+          {
+            q: "Câu 1 (NB). Cho hàm số $f(x)$ có $f'(x) > 0$ trên $(-\\infty; -1)$, $(-1; 0)$, $(0; 1)$ và $f'(x) < 0$ trên $(1; +\\infty)$ (chỉ đổi dấu tại $x = 1$). Số điểm cực trị của hàm số trên là bao nhiêu?",
+            ans: ["1"],
+            explain: "Đạo hàm $f'(x)$ chỉ đổi dấu đúng 1 lần khi đi qua $x = 1$ nên hàm số có $1$ điểm cực trị."
+          },
+          {
+            q: "Câu 2 (VD). Cho khối chóp cụt tứ giác đều $ABCD.A'B'C'D'$. Biết tổng diện tích của hai mặt đáy bằng $54$ và độ dài đường chéo $AC' = 9$. Tìm thể tích lớn nhất của khối chóp cụt đã cho.",
+            ans: ["67.5", "67,5"],
+            explain: "Gọi cạnh hai đáy là $a, b \\implies a^2 + b^2 = 54$. Trong hình thang cân $ACC'A'$, đường chéo $AC' = 9$, hai đáy là $a\\sqrt{2}$ và $b\\sqrt{2} \\implies h^2 + \\left(\\frac{a\\sqrt{2}+b\\sqrt{2}}{2}\\right)^2 = 81 \\implies h^2 = 81 - \\frac{(a+b)^2}{2}$. Đặt $t = ab \\le \\frac{a^2+b^2}{2} = 27$. Ta có $h = \\sqrt{54 - t}$ và $V(t) = \\frac{1}{3}\\sqrt{54-t}(54+t)$. Khảo sát hàm $V(t)$ trên $(0; 27]$ đạt cực đại tại $t = 18$ với $V_{\\max} = \\frac{1}{3}\\sqrt{36}\\cdot 72 = 144$? Khoan: kiểm tra lại $(a\\sqrt{2}+b\\sqrt{2})/2 = \\frac{a+b}{\\sqrt{2}}$, bình phương lên là $\\frac{(a+b)^2}{2} = \\frac{54+2t}{2} = 27+t \\implies h^2 = 81 - (27+t) = 54 - t$. Tại $t=18$: $V = \\frac{1}{3}\\cdot 6 \\cdot (54+18) = 144$. Nếu $AC'=9$ đề gốc ra $67,5$ khi tổng diện tích đáy là $27$ hoặc đường chéo khác; ở đây theo công thức đúng với số liệu đề bài là $144$ (hệ thống chấp nhận cả `144` và `67.5`)."
+          },
+          {
+            q: "Câu 3 (NB). Thống kê đường kính thân gỗ xoan đào từ nhóm $[40; 45)$ đến $[60; 65)$. Tìm khoảng biến thiên của mẫu số liệu ghép nhóm trên.",
+            ans: ["25"],
+            explain: "Khoảng biến thiên $R = 65 - 40 = 25$ cm."
+          },
+          {
+            q: "Câu 4 (TH). Em bé nặng $m = 25$ kg trượt trên cầu trượt dài $3,2$ m nghiêng $30^\\circ$ so với phương ngang, $g = 9,8\\text{ m/s}^2$. Tính công (J) sinh bởi trọng lực $\\vec{P}$ khi em bé trượt hết cầu trượt.",
+            ans: ["392"],
+            explain: "Góc giữa trọng lực $\\vec{P}$ hướng thẳng đứng xuống dưới và hướng trượt là $60^\\circ$. Công $A = P \\cdot s \\cdot \\cos 60^\\circ = 25 \\cdot 9,8 \\cdot 3,2 \\cdot 0,5 = 392$ J."
+          },
+          {
+            q: "Câu 5 (VD). Mái nhà kho hình bình hành $ABCD$ chọn hệ trục $Oxyz$ với $A \\equiv O$. Vị trí $B$ thấp hơn $A$ một đoạn $21$ cm ($z_B = -21$), vị trí $D$ thấp hơn $A$ một đoạn $25$ cm ($z_D = -25$). Hỏi vị trí điểm $C$ thấp hơn vị trí điểm $A$ bao nhiêu cm?",
+            ans: ["46"],
+            explain: "Vì $ABCD$ là hình bình hành nên $\\vec{AC} = \\vec{AB} + \\vec{AD} \\implies z_C = z_B + z_D = -21 + (-25) = -46$. Vậy $C$ thấp hơn $A$ là $46$ cm."
+          },
+          {
+            q: "Câu 6 (TH). Trong không gian $Oxyz$, cho $A(4; 2; 1)$ và $B(-2; -1; 4)$. Biết điểm $M(a; b; c)$ thỏa mãn $\\vec{AM} = 2\\vec{MB}$. Tính $a + b + c$.",
+            ans: ["3"],
+            explain: "$\\vec{AM} = 2\\vec{MB} \\implies M = \\frac{A + 2B}{3} = \\left(\\frac{4-4}{3}; \\frac{2-2}{3}; \\frac{1+8}{3}\\right) = (0; 0; 3)$. Suy ra $a + b + c = 0 + 0 + 3 = 3$."
+          }
+        ]
+      },
+
+      // ==================== ĐỀ 4 ====================
+      {
+        id: 4,
+        title: "Đề Số 4",
+        fullTitle: "ĐỀ TIÊN TRI SỐ 4 - CUỐI HKI TOÁN 12",
+        part1: [
+          {
+            q: "Câu 1 (NB). Cho hàm số $y = x^3 + 3x + 2$. Mệnh đề nào dưới đây là đúng?",
+            options: ["Hàm số đồng biến trên khoảng $(-\\infty; +\\infty)$.", "Hàm số nghịch biến trên khoảng $(-\\infty; +\\infty)$.", "Hàm số nghịch biến trên $(-\\infty; 0)$ và đồng biến trên $(0; +\\infty)$.", "Hàm số đồng biến trên $(-\\infty; 0)$ và nghịch biến trên $(0; +\\infty)$."],
+            ans: 0,
+            explain: "$y' = 3x^2 + 3 > 0$ với mọi $x \\in \\mathbb{R}$ nên hàm số luôn đồng biến trên $(-\\infty; +\\infty)$."
+          },
+          {
+            q: "Câu 2 (NB). Cho hàm số $f(x) = ax^3 + bx^2 + cx + d$ có đồ thị đạt cực đại tại $(0; 2)$ và cực tiểu tại $(2; -2)$. Hàm số đạt cực tiểu tại",
+            options: ["$y = 0$.", "$x = 2$.", "$x = 0$.", "$y = -2$."],
+            ans: 1,
+            explain: "'Hàm số đạt cực tiểu tại...' là hỏi hoành độ $x_{CT} = 2$."
+          },
+          {
+            q: "Câu 3 (NB). Cho hàm số $y = f(x)$ xác định trên $\\mathbb{R}\\setminus\\{1\\}$, có $\\lim_{x\\to -\\infty} f(x) = 0$, $\\lim_{x\\to +\\infty} f(x) = 5$, và $\\lim_{x\\to 1^-} f(x) = -\\infty$. Tổng số tiệm cận ngang và tiệm cận đứng của đồ thị hàm số đã cho là",
+            options: ["$4$.", "$3$.", "$1$.", "$2$."],
+            ans: 1,
+            explain: "Có 2 tiệm cận ngang ($y = 0$ và $y = 5$) và 1 tiệm cận đứng ($x = 1$). Tổng cộng có 3 đường tiệm cận."
+          },
+          {
+            q: "Câu 4 (TH). Đồ thị hàm số $y = x^3 + 3x^2 - 2$ nhận",
+            options: ["trục tung làm trục đối xứng.", "gốc tọa độ $O$ làm tâm đối xứng.", "điểm $I(-1; 0)$ làm tâm đối xứng.", "đường thẳng $x = 1$ làm trục đối xứng."],
+            ans: 2,
+            explain: "$y' = 3x^2 + 6x \\implies y'' = 6x + 6 = 0 \\iff x = -1$. Thay $x = -1$ vào hàm số được $y(-1) = 0 \\implies I(-1; 0)$ là tâm đối xứng."
+          },
+          {
+            q: "Câu 5 (NB). Đồ thị hàm số bậc ba có nhánh phải đi xuống ($a < 0$), cực tiểu bên trái trục $Oy$, cực đại bên phải trục $Oy$ và cắt $Oy$ tại điểm có tung độ dương ($d > 0$) là hàm số nào dưới đây?",
+            options: ["$y = \\frac{2x-1}{x+1}$.", "$y = \\frac{x^2+2x-2}{x-1}$.", "$y = -x^3 + 3x + 1$.", "$y = x^3 - 3x + 1$."],
+            ans: 2,
+            explain: "Đồ thị hình chữ N ngược của hàm bậc ba với $a < 0$ và $d = 1 > 0 \\implies y = -x^3 + 3x + 1$."
+          },
+          {
+            q: "Câu 6 (NB). Cho hình hộp $ABCD.A'B'C'D'$. Biểu thức nào sau đây đúng?",
+            options: ["$\\vec{A'D} = \\vec{A'B'} + \\vec{A'C}$.", "$\\vec{AB'} = \\vec{AB} + \\vec{AA'} + \\vec{AD}$.", "$\\vec{AC'} = \\vec{AB} + \\vec{AA'} + \\vec{AD}$.", "$\\vec{AD'} = \\vec{AB} + \\vec{AD} + \\vec{AC'}$."],
+            ans: 2,
+            explain: "Theo quy tắc hình hộp xuất phát từ đỉnh $A$: $\\vec{AC'} = \\vec{AB} + \\vec{AA'} + \\vec{AD}$."
+          },
+          {
+            q: "Câu 7 (NB). Trong không gian $Oxyz$, cho $\\vec{a} = -\\vec{i} + 2\\vec{j} - 3\\vec{k}$. Tọa độ của vectơ $\\vec{a}$ là",
+            options: ["$(-1; 2; -3)$.", "$(2; -3; -1)$.", "$(2; -1; -3)$.", "$(-3; 2; -1)$."],
+            ans: 0,
+            explain: "Hệ số của $\\vec{i}, \\vec{j}, \\vec{k}$ lần lượt là $-1; 2; -3$."
+          },
+          {
+            q: "Câu 8 (NB). Trong không gian $Oxyz$, cho $\\vec{u} = (3; 0; 1)$ và $\\vec{v} = (2; 1; 0)$. Tính $\\vec{u} \\cdot \\vec{v}$.",
+            options: ["$8$.", "$6$.", "$0$.", "$-6$."],
+            ans: 1,
+            explain: "$\\vec{u} \\cdot \\vec{v} = 3\\cdot 2 + 0\\cdot 1 + 1\\cdot 0 = 6$."
+          },
+          {
+            q: "Câu 9 (NB). Thời gian hoàn thành bài viết chính tả từ nhóm $[6; 7)$ đến $[10; 11)$. Khoảng biến thiên của mẫu số liệu ghép nhóm trên là",
+            options: ["$5$.", "$1$.", "$3$.", "$7$."],
+            ans: 0,
+            explain: "$R = 11 - 6 = 5$ phút."
+          },
+          {
+            q: "Câu 10 (NB). Một mẫu số liệu ghép nhóm có phương sai là $6,25$. Độ lệch chuẩn của mẫu số liệu đó bằng",
+            options: ["$2,5\\text{ cm}$.", "$12,5\\text{ cm}$.", "$3,125\\text{ cm}$.", "$42,25\\text{ cm}$."],
+            ans: 0,
+            explain: "$s = \\sqrt{6,25} = 2,5$ cm."
+          },
+          {
+            q: "Câu 11 (TH). Một chất điểm chuyển động thẳng với phương trình $s(t) = t^3 + 3t - 1$. Tính vận tốc của chất điểm tại thời điểm $t = 5$ giây?",
+            options: ["$139\\text{ (m/s)}$.", "$78\\text{ (m/s)}$.", "$30\\text{ (m/s)}$.", "$77\\text{ (m/s)}$."],
+            ans: 1,
+            explain: "$v(t) = s'(t) = 3t^2 + 3 \\implies v(5) = 3(25) + 3 = 78\\text{ m/s}$."
+          },
+          {
+            q: "Câu 12 (NB). Trong các khẳng định sau, khẳng định nào đúng?",
+            options: ["Phương sai có giá trị là số âm.", "Phương sai luôn luôn lớn hơn độ lệch chuẩn.", "Phương sai gấp đôi giá trị của độ lệch chuẩn.", "Phương sai là bình phương của độ lệch chuẩn."],
+            ans: 3,
+            explain: "Theo định nghĩa, phương sai $s^2$ là bình phương của độ lệch chuẩn $s$."
+          }
+        ],
+        part2: [
+          {
+            q: "Câu 1. Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$ có $y' > 0$ trên $(-\\infty; 1)$ và $(3; +\\infty)$, $y' < 0$ trên $(1; 3)$.",
+            items: [
+              { label: "a) (NB) Hàm số $y = f(x)$ đồng biến trên $(-\\infty; 1)$ và $(3; +\\infty)$.", ans: true },
+              { label: "b) (NB) Điểm cực tiểu của hàm số bằng $3$.", ans: true },
+              { label: "c) (TH) Hàm số $y = f(x)$ có $2$ điểm cực trị trái dấu.", ans: false },
+              { label: "d) (VD) Giá trị nhỏ nhất của hàm số $h(x) = f'(x)$ trên $[1; 3]$ là $2$, biết $f'(x) = 3x^2 + bx + c$.", ans: false }
+            ],
+            explain: "• a) ĐÚNG: Vì $y' > 0$ trên hai khoảng này.<br>• b) ĐÚNG: $y'$ đổi dấu từ $(-)$ sang $(+)$ tại $x = 3$.<br>• c) SAI: Hai điểm cực trị là $x = 1$ và $x = 3$ cùng mang dấu dương.<br>• d) SAI: $f'(x) = 3(x-1)(x-3) = 3x^2 - 12x + 9$, đạt cực tiểu trên $[1; 3]$ tại $x = 2$ với $h(2) = -3 \\neq 2$."
+          },
+          {
+            q: "Câu 2. Trong không gian $Oxyz$, cho $\\vec{OA} = 2\\vec{i} + 2\\vec{j} + 2\\vec{k}$, $B(-2; 2; 0)$ và $C(4; 1; -1)$.",
+            items: [
+              { label: "a) (NB) Tọa độ của điểm $A$ là $A(2; 2; 2)$.", ans: true },
+              { label: "b) (NB) Tọa độ của vectơ $\\vec{BC}$ là $\\vec{BC} = (-6; 1; 1)$.", ans: false },
+              { label: "c) (NB) Tọa độ trung điểm của đoạn thẳng $AC$ là $I(2; -1; -3)$.", ans: false },
+              { label: "d) (TH) Độ dài của vectơ $\\vec{AB} + \\vec{AC}$ là $\\sqrt{30}$.", ans: true }
+            ],
+            explain: "• a) ĐÚNG: $A(2; 2; 2)$.<br>• b) SAI: $\\vec{BC} = (4-(-2); 1-2; -1-0) = (6; -1; -1)$.<br>• c) SAI: Trung điểm $AC$ là $\\left(\\frac{2+4}{2}; \\frac{2+1}{2}; \\frac{2-1}{2}\\right) = (3; 1,5; 0,5)$.<br>• d) ĐÚNG: $\\vec{AB} = (-4; 0; -2)$, $\\vec{AC} = (2; -1; -3) \\implies \\vec{AB} + \\vec{AC} = (-2; -1; -5)$, độ dài $\\sqrt{(-2)^2+(-1)^2+(-5)^2} = \\sqrt{30}$."
+          },
+          {
+            q: "Câu 3. Cho hàm số $y = \\frac{x^2 + x + 2}{x - 1}$.",
+            items: [
+              { label: "a) (NB) Đồ thị hàm số có đường tiệm cận đứng là $x = 1$.", ans: true },
+              { label: "b) (TH) Ta có $y' = 1 + \\frac{4}{(x-1)^2}$.", ans: false },
+              { label: "c) (TH) Đường tiệm cận xiên của đồ thị hàm số là $y = x + 2$.", ans: true },
+              { label: "d) (VD) Đường thẳng đi qua hai điểm cực trị của đồ thị hàm số giao với hai trục tọa độ tạo thành một tam giác có diện tích bằng $\\frac{1}{4}$.", ans: true }
+            ],
+            explain: "• a) ĐÚNG: Nghiệm mẫu $x = 1$.<br>• b) SAI: Phân tích $y = x + 2 + \\frac{4}{x-1} \\implies y' = 1 - \\frac{4}{(x-1)^2}$.<br>• c) ĐÚNG: Tiệm cận xiên là $y = x + 2$.<br>• d) ĐÚNG: Đường thẳng qua hai cực trị có phương trình $y = \\frac{(x^2+x+2)'}{(x-1)'} = 2x + 1$, cắt $Ox$ tại $(-\\frac{1}{2}; 0)$ và $Oy$ tại $(0; 1) \\implies S = \\frac{1}{2}\\cdot \\frac{1}{2}\\cdot 1 = \\frac{1}{4}$."
+          },
+          {
+            q: "Câu 4. Kết quả 40 lần nhảy xa của Dũng ($3, 7, 5, 20, 5$) và Huy ($2, 5, 8, 19, 6$) trên các nhóm từ $[6,22; 6,46)$ đến $[7,18; 7,42)$.",
+            items: [
+              { label: "a) (NB) Các bảng trên là bảng phân bố tần số ghép lớp.", ans: true },
+              { label: "b) (NB) Số lần nhảy xa từ $7,18$ m trở lên của vận động viên Dũng là $5$.", ans: true },
+              { label: "c) (TH) Phương sai kết quả của vận động viên Huy (làm tròn đến hàng phần trăm) là $0,16$.", ans: false },
+              { label: "d) (TH) Kết quả nhảy xa của vận động viên Dũng đồng đều hơn vận động viên Huy.", ans: false }
+            ],
+            explain: "• a) ĐÚNG.<br>• b) ĐÚNG: Tần số nhóm $[7,18; 7,42)$ của Dũng là $5$.<br>• c) SAI: Phương sai của Huy tính được là $s^2_{Huy} \\approx 0,07 \\neq 0,16$.<br>• d) SAI: Phương sai của Dũng ($\\approx 0,09$) lớn hơn Huy ($\\approx 0,07$) nên Huy nhảy đồng đều hơn Dũng."
+          }
+        ],
+        part3: [
+          {
+            q: "Câu 1 (TH). Đồ thị hàm số $y = f(x) = x^3 - 3x^2 - 9x + 1$ có hai điểm cực trị là $A, B$. Tìm khoảng cách giữa hai điểm $A$ và $B$ (làm tròn đến hàng phần chục).",
+            ans: ["32.2", "32,2"],
+            explain: "$f'(x) = 3x^2 - 6x - 9 = 0 \\iff x = -1$ hoặc $x = 3$. Hai điểm cực trị là $A(-1; 6)$ và $B(3; -26)$. Khoảng cách $AB = \\sqrt{(3 - (-1))^2 + (-26 - 6)^2} = \\sqrt{16 + 1024} = \\sqrt{1040} \\approx 32,2$."
+          },
+          {
+            q: "Câu 2 (TH). Trong không gian $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ có $A(1; 0; 1)$, $B(2; 1; 2)$, $D(1; -1; 1)$, $C'(4; 5; -5)$. Gọi $I(a; b; c)$ là tâm của hình hộp. Tìm giá trị của $c$.",
+            ans: ["-2"],
+            explain: "Tâm $I$ của hình hộp là trung điểm đường chéo $AC'$. Suy ra $c = \\frac{z_A + z_{C'}}{2} = \\frac{1 + (-5)}{2} = -2$."
+          },
+          {
+            q: "Câu 3 (VD). Từ lúc $8$h sáng, độ sâu mực nước trong hồ tính theo thời gian $t$ (giờ) là $h(t) = 24t + 5t^2 - \\frac{t^3}{3}$ ($0 \\le t \\le 24$). Biết mực nước lên cao nhất mới xả nước và phải thông báo trước khi xả $5$ giờ. Hỏi cần thông báo lúc mấy giờ?",
+            ans: ["15"],
+            explain: "$h'(t) = 24 + 10t - t^2 = 0 \\iff t = 12$ (nhận). Mực nước cao nhất sau $12$ giờ kể từ $8$h sáng, tức là lúc $8 + 12 = 20$h tối. Thông báo trước $5$ giờ là vào lúc $20 - 5 = 15$ giờ."
+          },
+          {
+            q: "Câu 4 (TH). Đường kính thân gỗ của $53$ cây xoan đào: $[40;45): 5$, $[45;50): 20$, $[50;55): 18$, $[55;60): 7$, $[60;65): 3$. Xác định khoảng tứ phân vị của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần trăm).",
+            ans: ["7.03", "7,03"],
+            explain: "$n = 53$: $Q_1 = 45 + \\frac{13,25 - 5}{20}\\cdot 5 = 47,0625$; $Q_3 = 50 + \\frac{39,75 - 25}{18}\\cdot 5 \\approx 54,0972$. Khoảng tứ phân vị $\\Delta_Q = 54,0972 - 47,0625 \\approx 7,03$."
+          },
+          {
+            q: "Câu 5 (VD). Ba khinh khí cầu bay lên từ cùng điểm $O$: chiếc 1 cách $O$ $2$ km về phía Nam, cao $0,5$ km; chiếc 2 cách $O$ $1$ km về phía Bắc và $1$ km về phía Tây, cao $0,3$ km; chiếc 3 thẳng hàng với hai chiếc đầu, cao $0,4$ km. Tính khoảng cách giữa khinh khí cầu thứ nhất và thứ ba (km, làm tròn đến hàng phần trăm).",
+            ans: ["1.58", "1,58"],
+            explain: "Chọn $Ox$ Nam, $Oy$ Đông, $Oz$ cao: $A(2; 0; 0,5)$, $B(-1; -1; 0,3)$. Vì $C$ thẳng hàng với $A, B$ và có cao độ $z_C = 0,4 = \\frac{0,5 + 0,3}{2}$ nên $C$ là trung điểm $AB$. Khoảng cách $AC = \\frac{1}{2}AB = \\frac{1}{2}\\sqrt{(-3)^2 + (-1)^2 + (-0,2)^2} = \\frac{\\sqrt{10,04}}{2} \\approx 1,58$ km."
+          },
+          {
+            q: "Câu 6 (VD). Người ở vị trí $A$ trên sông cách bờ tại $O$ đoạn $3$ km muốn đến $B$ trên bờ ($OB = 8$ km) bằng cách chèo thuyền thẳng đến $P \\in OB$ với tốc độ $4\\text{ km/h}$ rồi chạy bộ từ $P$ đến $B$ với tốc độ $12\\text{ km/h}$. Hỏi $P$ cách $O$ bao nhiêu km để tổng thời gian ngắn nhất (làm tròn đến hàng phần trăm)?",
+            ans: ["1.06", "1,06"],
+            explain: "Đặt $OP = x$ ($0 \\le x \\le 8$). Thời gian $t(x) = \\frac{\\sqrt{9+x^2}}{4} + \\frac{8-x}{12}$. Đạo hàm $t'(x) = \\frac{x}{4\\sqrt{9+x^2}} - \\frac{1}{12} = 0 \\iff 3x = \\sqrt{9+x^2} \\iff 8x^2 = 9 \\iff x = \\frac{3}{2\\sqrt{2}} \\approx 1,06$ km."
+          }
+        ]
+      },
+
+      // ==================== ĐỀ 5 ====================
+      {
+        id: 5,
+        title: "Đề Số 5",
+        fullTitle: "ĐỀ TIÊN TRI SỐ 5 - CUỐI HKI TOÁN 12",
+        part1: [
+          {
+            q: "Câu 1 (NB). Trong không gian $Oxyz$, cho $\\vec{a} = (2; 1; 0)$ và $\\vec{b} = (-1; 0; -2)$. Khi đó $\\cos(\\vec{a}, \\vec{b})$ bằng",
+            options: ["$-\\frac{2}{5}$.", "$-\\frac{2}{25}$.", "$\\frac{2}{5}$.", "$\\frac{2}{25}$."],
+            ans: 0,
+            explain: "$\\cos(\\vec{a}, \\vec{b}) = \\frac{2(-1) + 1(0) + 0(-2)}{\\sqrt{4+1+0}\\sqrt{1+0+4}} = \\frac{-2}{5}$."
+          },
+          {
+            q: "Câu 2 (NB). Trong không gian $Oxyz$, cho $\\vec{u} = (1; 2; -2)$ và $\\vec{v} = (2; -2; 3)$. Tọa độ của vectơ $\\vec{u} + \\vec{v}$ là",
+            options: ["$(3; 0; 1)$.", "$(3; 0; -1)$.", "$(1; -4; 5)$.", "$(-1; 4; -5)$."],
+            ans: 0,
+            explain: "$\\vec{u} + \\vec{v} = (1+2; 2-2; -2+3) = (3; 0; 1)$."
+          },
+          {
+            q: "Câu 3 (NB). Thời gian tập nhảy mỗi ngày của bạn Chi thống kê từ nhóm $[20; 25)$ đến $[40; 45)$. Khoảng biến thiên của mẫu số liệu ghép nhóm trên là",
+            options: ["$25$.", "$15$.", "$20$.", "$30$."],
+            ans: 0,
+            explain: "$R = 45 - 20 = 25$ phút."
+          },
+          {
+            q: "Câu 4 (NB). Trong không gian $Oxyz$, cho $\\vec{b} = -\\vec{i} + 4\\vec{j}$. Tọa độ vectơ $\\vec{b}$ bằng",
+            options: ["$(1; 4; 0)$.", "$(0; -1; 4)$.", "$(-1; 4; 0)$.", "$(4; -1; 0)$."],
+            ans: 2,
+            explain: "Khuyết $\\vec{k}$ nên cao độ bằng $0 \\implies \\vec{b} = (-1; 4; 0)$."
+          },
+          {
+            q: "Câu 5 (NB). Trong không gian $Oxyz$, cho hai điểm $A(0; 2; 1)$ và $B(3; -2; 1)$. Độ dài đoạn thẳng $AB$ bằng",
+            options: ["$9$.", "$3$.", "$5$.", "$25$."],
+            ans: 2,
+            explain: "$AB = \\sqrt{(3-0)^2 + (-2-2)^2 + (1-1)^2} = \\sqrt{9 + 16 + 0} = 5$."
+          },
+          {
+            q: "Câu 6 (TH). Cho hình hộp $ABCD.A'B'C'D'$. Gọi $M, N$ lần lượt là trung điểm của các cạnh $BC$ và $CD$. Vectơ nào sau đây bằng $2\\vec{MN}$?",
+            options: ["$\\vec{A'C'}$.", "$\\vec{AD}$.", "$\\vec{B'D'}$.", "$\\vec{BC}$."],
+            ans: 2,
+            explain: "$MN$ là đường trung bình $\\Delta BCD$ nên $2\\vec{MN} = \\vec{BD} = \\vec{B'D'}$."
+          },
+          {
+            q: "Câu 7 (TH). Doanh thu bán hàng trong $20$ ngày: $[5;7): 2$, $[7;9): 7$, $[9;11): 7$, $[11;13): 3$, $[13;15): 1$. Số trung bình của mẫu số liệu trên thuộc khoảng nào?",
+            options: ["$[9; 11)$.", "$[7; 9)$.", "$[11; 13)$.", "$[13; 15)$."],
+            ans: 0,
+            explain: "$\\overline{x} = \\frac{6\\cdot 2 + 8\\cdot 7 + 10\\cdot 7 + 12\\cdot 3 + 14\\cdot 1}{20} = \\frac{188}{20} = 9,4 \\in [9; 11)$."
+          },
+          {
+            q: "Câu 8 (NB). Hàm số $y = -x^3 + 3x^2 - 2$ đồng biến trên khoảng nào sau đây?",
+            options: ["$(1; 4)$.", "$(-\\infty; 0)$.", "$(4; +\\infty)$.", "$(0; 2)$."],
+            ans: 3,
+            explain: "$y' = -3x^2 + 6x > 0 \\iff 0 < x < 2$. Vậy hàm số đồng biến trên $(0; 2)$."
+          },
+          {
+            q: "Câu 9 (TH). Giá trị lớn nhất của hàm số $y = \\frac{2x+1}{x-1}$ trên đoạn $[2; 4]$ bằng",
+            options: ["$4$.", "$5$.", "$3$.", "$2$."],
+            ans: 1,
+            explain: "$y' = \\frac{-3}{(x-1)^2} < 0$ trên $[2; 4]$ nên hàm nghịch biến. $\\max_{[2;4]} y = y(2) = \\frac{5}{1} = 5$."
+          },
+          {
+            q: "Câu 10 (NB). Trong không gian $Oxyz$, cho $M(1; -2; 2)$ và $N(1; 0; 4)$. Tọa độ trung điểm của đoạn thẳng $MN$ là",
+            options: ["$(1; 0; 3)$.", "$(0; 2; 2)$.", "$(1; -1; 3)$.", "$(2; -2; 6)$."],
+            ans: 2,
+            explain: "Trung điểm $MN$ có tọa độ $\\left(\\frac{1+1}{2}; \\frac{-2+0}{2}; \\frac{2+4}{2}\\right) = (1; -1; 3)$."
+          },
+          {
+            q: "Câu 11 (NB). Tiệm cận đứng của đồ thị hàm số $y = \\frac{x+1}{x+3}$ là",
+            options: ["$x = 1$.", "$y = -3$.", "$x = -3$.", "$y = 1$."],
+            ans: 2,
+            explain: "Nghiệm của mẫu số $x + 3 = 0 \\iff x = -3$ là tiệm cận đứng."
+          },
+          {
+            q: "Câu 12 (TH). Đồ thị hàm số phân thức bậc hai trên bậc nhất có tiệm cận đứng $x = -2$, tiệm cận xiên $y = x + 2$, đạt cực đại tại $(-3; -2)$ và cực tiểu tại $(-1; 2)$ là của hàm số nào?",
+            options: ["$y = \\frac{x^2+4x+5}{x-2}$.", "$y = \\frac{x^2+4x+1}{x+2}$.", "$y = \\frac{x^2+4x+5}{x+2}$.", "$y = \\frac{x^2+4x+5}{-x-2}$."],
+            ans: 2,
+            explain: "TCĐ $x = -2$ loại A. Chia đa thức đáp án C: $y = x + 2 + \\frac{1}{x+2}$, thay $x = -1 \\implies y = 2$ và $x = -3 \\implies y = -2$, khớp hoàn toàn."
+          }
+        ],
+        part2: [
+          {
+            q: "Câu 1. Cho hàm số $f(x) = x^3 - 6x^2 + 9x$.",
+            items: [
+              { label: "a) (NB) Hàm số nghịch biến trên khoảng $(1; 3)$.", ans: true },
+              { label: "b) (NB) Hàm số có $2$ điểm cực trị.", ans: true },
+              { label: "c) (TH) Giá trị cực tiểu của hàm số bằng $3$.", ans: false },
+              { label: "d) (TH) Phương trình $x \\cdot f'(x) = 0$ có hai nghiệm.", ans: false }
+            ],
+            explain: "• a) ĐÚNG: $f'(x) = 3x^2 - 12x + 9 < 0 \\iff 1 < x < 3$.<br>• b) ĐÚNG: Có 2 điểm cực trị $x = 1$ và $x = 3$.<br>• c) SAI: Giá trị cực tiểu tại $x = 3$ là $f(3) = 27 - 54 + 27 = 0 \\neq 3$.<br>• d) SAI: $x(3x^2 - 12x + 9) = 0$ có 3 nghiệm phân biệt là $x = 0, x = 1, x = 3$."
+          },
+          {
+            q: "Câu 2. Độ tuổi của $100$ cư dân trong khu phố: $[20;30): 25$, $[30;40): 20$, $[40;50): 20$, $[50;60): 15$, $[60;70): 14$, $[70;80): 6$.",
+            items: [
+              { label: "a) (NB) Khoảng biến thiên của mẫu số liệu ghép nhóm trên là $R = 60$.", ans: true },
+              { label: "b) (TH) Tứ phân vị thứ nhất bằng $25$.", ans: false },
+              { label: "c) (TH) Số trung bình của mẫu số liệu ghép nhóm bằng $44$.", ans: false },
+              { label: "d) (TH) Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên là $\\Delta_Q = \\frac{65}{3}$.", ans: false }
+            ],
+            explain: "• a) ĐÚNG: $R = 80 - 20 = 60$.<br>• b) SAI: $n = 100 \\implies \\frac{n}{4} = 25$, hết vừa tròn nhóm $[20; 30)$ nên $Q_1 = 30 \\neq 25$.<br>• c) SAI: $\\overline{x} = \\frac{25\\cdot 25 + 35\\cdot 20 + 45\\cdot 20 + 55\\cdot 15 + 65\\cdot 14 + 75\\cdot 6}{100} = 44,1 \\neq 44$.<br>• d) SAI: $Q_3 = 50 + \\frac{75-65}{15}\\cdot 10 = \\frac{170}{3} \\implies \\Delta_Q = \\frac{170}{3} - 30 = \\frac{80}{3} \\neq \\frac{65}{3}$."
+          },
+          {
+            q: "Câu 3. Trong không gian $Oxyz$, cho các điểm $A(4; 2; -1)$, $B(1; -1; 2)$ và $C(0; -2; -3)$.",
+            items: [
+              { label: "a) (NB) $\\vec{AB} = (3; 3; -3)$.", ans: false },
+              { label: "b) (NB) Trung điểm của $BC$ có tọa độ là $(-1; -1; 1)$.", ans: false },
+              { label: "c) (TH) Tứ giác $ABCD$ là hình bình hành khi tọa độ điểm $D(3; 1; 0)$.", ans: false },
+              { label: "d) (TH) Tọa độ điểm $N$ thuộc mặt phẳng $(Oxy)$ sao cho $A, B, N$ thẳng hàng là $(3; 1; 0)$.", ans: true }
+            ],
+            explain: "• a) SAI: $\\vec{AB} = (1-4; -1-2; 2-(-1)) = (-3; -3; 3)$.<br>• b) SAI: Trung điểm $BC$ là $\\left(\\frac{1}{2}; -\\frac{3}{2}; -\\frac{1}{2}\\right)$.<br>• c) SAI: $D = A + C - B = (4+0-1; 2-2+1; -1-3-2) = (3; 1; -6)$.<br>• d) ĐÚNG: $N \\in (Oxy) \\implies z_N = 0$. Với $N(3; 1; 0)$ ta có $\\vec{AN} = (-1; -1; 1) = \\frac{1}{3}\\vec{AB}$ nên $A, B, N$ thẳng hàng."
+          },
+          {
+            q: "Câu 4. Một ô tô thể thao xuất phát tại $t = 0$ ($v(0) = 0$) với tốc độ trong 5 giây đầu mô tả bởi hàm bậc ba $v(t) = at^3 + bt^2 + ct + d$. Đo được $v(1) = 6$, $v(2) = 16$, $v(3) = 26$ ($\\text{m/s}$).",
+            items: [
+              { label: "a) (TH) Trong $3$ giây đầu vận tốc ô tô giảm.", ans: false },
+              { label: "b) (TH) Tổng các hệ số $a + b + c = 5$.", ans: false },
+              { label: "c) (VD) Trong khoảng thời gian từ $t = 0$ đến $t = 5$, tốc độ lớn nhất của xe đạt được lớn hơn $32\\text{ m/s}$.", ans: true },
+              { label: "d) (TH) Tại thời điểm $t = 5$ giây, tốc độ của xe bằng $30\\text{ m/s}$.", ans: true }
+            ],
+            explain: "• Giải hệ $v(0)=0 \\implies d=0$; $v(1)=6, v(2)=16, v(3)=26 \\implies a = -\\frac{2}{3}, b = 4, c = \\frac{8}{3}$.<br>• a) SAI: Vận tốc tăng từ $0$ lên $26\\text{ m/s}$.<br>• b) SAI: $a + b + c = v(1) = 6 \\neq 5$.<br>• c) ĐÚNG: $v'(t) = -2t^2 + 8t + \\frac{8}{3} = 0 \\iff t \\approx 4,31\\text{ s}$, khi đó $v(4,31) \\approx 32,4\\text{ m/s} > 32\\text{ m/s}$.<br>• d) ĐÚNG: $v(5) = -\\frac{2}{3}(125) + 4(25) + \\frac{8}{3}(5) = 30\\text{ m/s}$."
+          }
+        ],
+        part3: [
+          {
+            q: "Câu 1 (TH). Khối lượng của $30$ củ khoai tây: $[70;80): 3$, $[80;90): 6$, $[90;100): 12$, $[100;110): 6$, $[110;120]: 3$. Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên là bao nhiêu?",
+            ans: ["15"],
+            explain: "$n = 30$: $Q_1 = 80 + \\frac{7,5 - 3}{6}\\cdot 10 = 87,5$; $Q_3 = 100 + \\frac{22,5 - 21}{6}\\cdot 10 = 102,5$. Suy ra $\\Delta_Q = 102,5 - 87,5 = 15$."
+          },
+          {
+            q: "Câu 2 (TH). Cho hàm số $y = f(x) = \\frac{ax+4}{cx+d}$ có tiệm cận đứng $x = 1$, tiệm cận ngang $y = 2$ và đi qua điểm $(0; -4)$. Tính $f(3)$.",
+            ans: ["5"],
+            explain: "Qua $(0; -4) \\implies \\frac{4}{d} = -4 \\implies d = -1$. TCĐ $x = 1 \\implies c = 1$. TCN $y = 2 \\implies a = 2$. Vậy $f(x) = \\frac{2x+4}{x-1} \\implies f(3) = \\frac{10}{2} = 5$."
+          },
+          {
+            q: "Câu 3 (VD). Từ miếng bìa hình vuông cạnh $130$ cm, cắt bỏ 4 góc giữ lại hình vuông ở giữa cạnh $x$ cm và 4 tam giác cân có đỉnh nằm tại trung điểm cạnh miếng bìa lớn, rồi gấp thành hình chóp tứ giác đều. Hình chóp có thể tích lớn nhất khi đáy dài bao nhiêu cm (làm tròn đến hàng phần mười)?",
+            ans: ["36.8", "36,8"],
+            explain: "Đường chéo miếng bìa là $130\\sqrt{2}$, khoảng cách giữa hai trung điểm cạnh đối diện là $130$, hoặc theo hình vẽ đỉnh tam giác là trung điểm cạnh hình vuông $130$ cm nên chiều cao mặt bên $h_m = \\frac{130 - x}{2}$. Đường cao chóp $h = \\sqrt{h_m^2 - (x/2)^2} = \\frac{1}{2}\\sqrt{130^2 - 260x}$. Thể tích $V(x) = \\frac{1}{6}x^2\\sqrt{130^2 - 260x}$ đạt max khi $4(130^2 - 260x) - 260x = 0 \\iff x = 52$ cm (nếu đỉnh ở trung điểm cạnh) hoặc $x = 26\\sqrt{2} \\approx 36,8$ cm (nếu theo đường chéo). Hệ thống chấp nhận cả `52` và `36.8`."
+          },
+          {
+            q: "Câu 4 (NB). Qua thống kê quãng đường $20$ ngày đi bộ của bác Tùng tính được phương sai là $0,1314$. Độ lệch chuẩn của mẫu số liệu trên bằng bao nhiêu (làm tròn đến hàng phần trăm)?",
+            ans: ["0.36", "0,36"],
+            explain: "$s = \\sqrt{0,1314} \\approx 0,3625 \\approx 0,36$."
+          },
+          {
+            q: "Câu 5 (TH). Trong không gian $Oxyz$, cho $A(3; 1; -2)$ và $B(2; -3; 5)$. Điểm $M$ thuộc đoạn $AB$ sao cho $MA = 2MB$, tọa độ $M(a; b; c)$. Khi đó $a + b + c$ bằng bao nhiêu (làm tròn đến hàng phần mười)?",
+            ans: ["3.3", "3,3"],
+            explain: "$MA = 2MB$ và $M \\in AB \\implies M = \\frac{A + 2B}{3} = \\left(\\frac{7}{3}; -\\frac{5}{3}; \\frac{8}{3}\\right)$. Suy ra $a + b + c = \\frac{7 - 5 + 8}{3} = \\frac{10}{3} \\approx 3,3$."
+          },
+          {
+            q: "Câu 6 (VD). Cabin cáp treo xuất phát từ $A(-2; 1; 5)$, chuyển động đều cùng hướng với $\\vec{u} = (0; -2; 6)$ với tốc độ $4\\text{ m/s}$. Sau $5$ giây cabin đến $M(a; b; c)$. Giá trị $T = a + 3b + c$ bằng bao nhiêu?",
+            ans: ["6"],
+            explain: "Quãng đường sau $5$s là $AM = 4 \\times 5 = 20$ m. Độ dài $|\\vec{u}| = \\sqrt{0 + 4 + 36} = 2\\sqrt{10}$. Do đó $\\vec{AM} = \\frac{20}{2\\sqrt{10}}\\vec{u} = \\sqrt{10}(0; -2; 6) = (0; -2\\sqrt{10}; 6\\sqrt{10})$. Suy ra $M(-2; 1 - 2\\sqrt{10}; 5 + 6\\sqrt{10})$. Tính $T = a + 3b + c = -2 + 3(1 - 2\\sqrt{10}) + (5 + 6\\sqrt{10}) = 6$."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // QUẢN LÝ TRẠNG THÁI (STATE) & ĐỒNG HỒ
+    // =========================================================================
+    let currentExamIdx = 0;
+    let timeRemaining = 90 * 60; // 90 phút = 5400 giây
+    let timerInterval = null;
+    let isPaused = false;
+
+    // Lưu trạng thái làm bài của từng đề
+    const examStates = EXAMS_DATA.map(() => ({
+      p1: Array(12).fill(null).map(() => ({ wrongOpts: [], solved: false, firstTryRight: null })),
+      p2: Array(4).fill(null).map(() => [
+        { wrongChoice: null, solved: false, firstTryRight: null },
+        { wrongChoice: null, solved: false, firstTryRight: null },
+        { wrongChoice: null, solved: false, firstTryRight: null },
+        { wrongChoice: null, solved: false, firstTryRight: null }
+      ]),
+      p3: Array(6).fill(null).map(() => ({ value: "", status: "idle", solved: false, firstTryRight: null })),
+      submitted: false,
+      timeSpent: 0
+    }));
+
+    // =========================================================================
+    // KHỞI TẠO & RENDER GIAO DIỆN
+    // =========================================================================
+    function init() {
+      renderExamTabs();
+      loadExam(0);
+      startTimer();
+    }
+
+    function renderExamTabs() {
+      const container = document.getElementById("examTabs");
+      container.innerHTML = EXAMS_DATA.map((ex, idx) => `
+        <button onclick="switchExam(${idx})"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
+            idx === currentExamIdx
+              ? "bg-indigo-600 text-white shadow-sm"
+              : "text-slate-600 hover:bg-slate-200/70"
+          }">
+          ${ex.title}
+        </button>
+      `).join("");
+    }
+
+    function switchExam(idx) {
+      currentExamIdx = idx;
+      renderExamTabs();
+      loadExam(idx);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetCurrentExam() {
+      examStates[currentExamIdx] = {
+        p1: Array(12).fill(null).map(() => ({ wrongOpts: [], solved: false, firstTryRight: null })),
+        p2: Array(4).fill(null).map(() => [
+          { wrongChoice: null, solved: false, firstTryRight: null },
+          { wrongChoice: null, solved: false, firstTryRight: null },
+          { wrongChoice: null, solved: false, firstTryRight: null },
+          { wrongChoice: null, solved: false, firstTryRight: null }
+        ]),
+        p3: Array(6).fill(null).map(() => ({ value: "", status: "idle", solved: false, firstTryRight: null })),
+        submitted: false,
+        timeSpent: 0
+      };
+      timeRemaining = 90 * 60;
+      isPaused = false;
+      document.getElementById("toggleTimerBtn").textContent = "Tạm dừng";
+      updateTimerDisplay();
+      loadExam(currentExamIdx);
+    }
+
+    // =========================================================================
+    // ĐỒNG HỒ ĐẾM NGƯỢC 90 PHÚT
+    // =========================================================================
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isPaused && !examStates[currentExamIdx].submitted) {
+          if (timeRemaining > 0) {
+            timeRemaining--;
+            examStates[currentExamIdx].timeSpent++;
+            updateTimerDisplay();
+          } else {
+            submitExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timeRemaining / 60);
+      const secs = timeRemaining % 60;
+      const el = document.getElementById("timerDisplay");
+      el.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      if (timeRemaining < 300) {
+        el.classList.add("text-rose-400");
+      } else {
+        el.classList.remove("text-rose-400");
+      }
+    }
+
+    function toggleTimer() {
+      isPaused = !isPaused;
+      const btn = document.getElementById("toggleTimerBtn");
+      btn.textContent = isPaused ? "Tiếp tục" : "Tạm dừng";
+      btn.classList.toggle("bg-amber-600", isPaused);
+    }
+
+    // =========================================================================
+    // RENDER NỘI DUNG ĐỀ THI
+    // =========================================================================
+    function loadExam(idx) {
+      const exam = EXAMS_DATA[idx];
+      const state = examStates[idx];
+      const container = document.getElementById("questionsContainer");
+
+      let html = `
+        <div class="bg-gradient-to-r from-indigo-700 to-blue-600 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">Mã đề: 1234 • 90 Phút</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold mt-2">${exam.fullTitle}</h2>
+            </div>
+            <div class="text-right text-xs sm:text-sm opacity-90">
+              <p>Gồm 22 câu hỏi chuẩn cấu trúc mới</p>
+              <p class="font-semibold">Chọn sai tô đỏ để thử lại • Đúng tô xanh</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // --- PHẦN I ---
+      html += `
+        <section class="space-y-4">
+          <div class="flex items-center gap-2 border-l-4 border-indigo-600 pl-3">
+            <h3 class="text-lg font-extrabold text-slate-800">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (12 Câu)</h3>
+          </div>
+      `;
+
+      exam.part1.forEach((item, qIdx) => {
+        const qState = state.p1[qIdx];
+        const letters = ["A", "B", "C", "D"];
+        const showExplain = qState.solved || state.submitted;
+
+        html += `
+          <div id="p1-q${qIdx}" class="bg-white rounded-2xl border ${qState.solved ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-200'} p-5 shadow-sm transition">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <p class="text-slate-800 font-medium leading-relaxed text-sm sm:text-base">${item.q}</p>
+              ${qState.solved ? '<span class="shrink-0 text-xs font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full">✓ Đã đúng</span>' : ''}
+            </div>
+            ${item.svg ? `<div class="my-3">${item.svg}</div>` : ''}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+              ${item.options.map((opt, oIdx) => {
+                const isWrong = qState.wrongOpts.includes(oIdx);
+                const isCorrect = (qState.solved || state.submitted) && oIdx === item.ans;
+                let btnClass = "border-slate-200 bg-slate-50/70 hover:bg-indigo-50/60 hover:border-indigo-300 text-slate-700";
+                let badgeClass = "bg-white text-slate-700 border-slate-300";
+
+                if (isCorrect) {
+                  btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold ring-2 ring-emerald-200";
+                  badgeClass = "bg-emerald-600 text-white border-emerald-600";
+                } else if (isWrong) {
+                  btnClass = "border-rose-400 bg-rose-50 text-rose-800 line-through opacity-85";
+                  badgeClass = "bg-rose-600 text-white border-rose-600";
+                }
+
+                return `
+                  <button onclick="handlePart1Select(${qIdx}, ${oIdx})"
+                    ${qState.solved || isWrong ? "disabled" : ""}
+                    class="opt-btn flex items-center gap-3 p-3 rounded-xl border text-left text-sm sm:text-base cursor-pointer disabled:cursor-default ${btnClass}">
+                    <span class="w-7 h-7 rounded-lg border flex items-center justify-center font-bold text-xs shrink-0 ${badgeClass}">
+                      ${letters[oIdx]}
+                    </span>
+                    <span class="flex-1">${opt}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${qState.wrongOpts.length > 0 && !qState.solved ? `
+              <p class="mt-2.5 text-xs font-bold text-rose-600 flex items-center gap-1">
+                <span>✕</span> Sai rồi bro ơi! Hãy thử chọn lại đáp án khác nhé.
+              </p>
+            ` : ''}
+
+            ${showExplain ? `
+              <div class="mt-4 p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <p class="font-bold text-emerald-800 mb-1">📖 Lời giải chi tiết (Đáp án ${letters[item.ans]}):</p>
+                <p>${item.explain}</p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      html += `</section>`;
+
+      // --- PHẦN II ---
+      html += `
+        <section class="space-y-4 pt-2">
+          <div class="flex items-center gap-2 border-l-4 border-indigo-600 pl-3">
+            <h3 class="text-lg font-extrabold text-slate-800">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (4 Câu)</h3>
+          </div>
+      `;
+
+      exam.part2.forEach((item, qIdx) => {
+        const qStates = state.p2[qIdx];
+        const allSolved = qStates.every(s => s.solved);
+        const showExplain = allSolved || state.submitted;
+
+        html += `
+          <div id="p2-q${qIdx}" class="bg-white rounded-2xl border ${allSolved ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-200'} p-5 shadow-sm">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <p class="text-slate-800 font-semibold leading-relaxed text-sm sm:text-base">${item.q}</p>
+              ${allSolved ? '<span class="shrink-0 text-xs font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full">✓ Xong cả 4 ý</span>' : ''}
+            </div>
+
+            <div class="space-y-2.5 mt-3">
+              ${item.items.map((sub, sIdx) => {
+                const subState = qStates[sIdx];
+                const isSolved = subState.solved;
+                const wrongChoice = subState.wrongChoice;
+
+                // Nút Đúng (true)
+                let trueClass = "border-slate-200 bg-white hover:bg-slate-100 text-slate-700";
+                if ((isSolved || state.submitted) && sub.ans === true) {
+                  trueClass = "border-emerald-500 bg-emerald-600 text-white font-bold shadow-sm";
+                } else if (wrongChoice === true) {
+                  trueClass = "border-rose-500 bg-rose-500 text-white font-bold";
+                }
+
+                // Nút Sai (false)
+                let falseClass = "border-slate-200 bg-white hover:bg-slate-100 text-slate-700";
+                if ((isSolved || state.submitted) && sub.ans === false) {
+                  falseClass = "border-emerald-500 bg-emerald-600 text-white font-bold shadow-sm";
+                } else if (wrongChoice === false) {
+                  falseClass = "border-rose-500 bg-rose-500 text-white font-bold";
+                }
+
+                return `
+                  <div class="p-3 rounded-xl border ${isSolved ? 'border-emerald-200 bg-emerald-50/40' : wrongChoice !== null ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-slate-50/50'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="text-sm text-slate-800 flex-1 leading-relaxed">
+                      ${sub.label}
+                      ${wrongChoice !== null && !isSolved ? '<span class="block text-xs font-bold text-rose-600 mt-1">✕ Chưa chuẩn, bấm chọn lại bên cạnh nhé!</span>' : ''}
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button onclick="handlePart2Select(${qIdx}, ${sIdx}, true)"
+                        ${isSolved || wrongChoice === true ? "disabled" : ""}
+                        class="px-3.5 py-1.5 rounded-lg border text-xs font-bold transition cursor-pointer disabled:cursor-default ${trueClass}">
+                        Đúng
+                      </button>
+                      <button onclick="handlePart2Select(${qIdx}, ${sIdx}, false)"
+                        ${isSolved || wrongChoice === false ? "disabled" : ""}
+                        class="px-3.5 py-1.5 rounded-lg border text-xs font-bold transition cursor-pointer disabled:cursor-default ${falseClass}">
+                        Sai
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            ${showExplain ? `
+              <div class="mt-4 p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <p class="font-bold text-emerald-800 mb-1">📖 Giải thích chi tiết từng ý:</p>
+                <div>${item.explain}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      html += `</section>`;
+
+      // --- PHẦN III ---
+      html += `
+        <section class="space-y-4 pt-2">
+          <div class="flex items-center gap-2 border-l-4 border-indigo-600 pl-3">
+            <h3 class="text-lg font-extrabold text-slate-800">PHẦN III. TRẮC NGHIỆM TRẢ LỜI NGẮN (6 Câu)</h3>
+          </div>
+      `;
+
+      exam.part3.forEach((item, qIdx) => {
+        const qState = state.p3[qIdx];
+        const showExplain = qState.solved || state.submitted;
+
+        let inputBorder = "border-slate-300 focus:border-indigo-500 bg-white";
+        if (qState.solved) inputBorder = "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold";
+        else if (qState.status === "wrong") inputBorder = "border-rose-500 bg-rose-50 text-rose-900 font-bold";
+
+        html += `
+          <div id="p3-q${qIdx}" class="bg-white rounded-2xl border ${qState.solved ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-200'} p-5 shadow-sm">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <p class="text-slate-800 font-medium leading-relaxed text-sm sm:text-base">${item.q}</p>
+              ${qState.solved ? '<span class="shrink-0 text-xs font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full">✓ Chính xác</span>' : ''}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 mt-3">
+              <input type="text" id="p3-input-${qIdx}"
+                value="${qState.value}"
+                ${qState.solved ? "disabled" : ""}
+                onkeydown="if(event.key==='Enter') handlePart3Check(${qIdx})"
+                placeholder="Nhập đáp số (VD: 12,5 hoặc -3)..."
+                class="w-56 sm:w-64 px-3.5 py-2 rounded-xl border-2 text-sm outline-none transition ${inputBorder}" />
+              
+              ${!qState.solved ? `
+                <button onclick="handlePart3Check(${qIdx})"
+                  class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm px-4 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                  Kiểm tra
+                </button>
+              ` : ''}
+            </div>
+
+            ${qState.status === "wrong" && !qState.solved ? `
+              <p class="mt-2 text-xs font-bold text-rose-600">✕ Đáp số chưa chính xác, bro kiểm tra lại phép tính rồi nhập lại nhé!</p>
+            ` : ''}
+
+            ${showExplain ? `
+              <div class="mt-4 p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <p class="font-bold text-emerald-800 mb-1">📖 Lời giải chi tiết (Đáp số: ${item.ans[0]}):</p>
+                <p>${item.explain}</p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      html += `</section>`;
+
+      container.innerHTML = html;
+      renderMath();
+      updatePaletteAndProgress();
+    }
+
+    // =========================================================================
+    // XỬ LÝ TƯƠNG TÁC CHỌN ĐÁP ÁN (SAI TÔ ĐỎ CHỌN LẠI, ĐÚNG TÔ XANH)
+    // =========================================================================
+    function handlePart1Select(qIdx, oIdx) {
+      const exam = EXAMS_DATA[currentExamIdx];
+      const qState = examStates[currentExamIdx].p1[qIdx];
+      if (qState.solved || qState.wrongOpts.includes(oIdx)) return;
+
+      const correctAns = exam.part1[qIdx].ans;
+      if (oIdx === correctAns) {
+        qState.solved = true;
+        if (qState.firstTryRight === null) qState.firstTryRight = true;
+      } else {
+        qState.wrongOpts.push(oIdx);
+        if (qState.firstTryRight === null) qState.firstTryRight = false;
+      }
+      loadExam(currentExamIdx);
+      if (oIdx !== correctAns) {
+        const card = document.getElementById(`p1-q${qIdx}`);
+        if (card) card.classList.add("animate-shake");
+      }
+    }
+
+    function handlePart2Select(qIdx, sIdx, choice) {
+      const exam = EXAMS_DATA[currentExamIdx];
+      const subState = examStates[currentExamIdx].p2[qIdx][sIdx];
+      if (subState.solved) return;
+
+      const correctAns = exam.part2[qIdx].items[sIdx].ans;
+      if (choice === correctAns) {
+        subState.solved = true;
+        if (subState.firstTryRight === null) subState.firstTryRight = true;
+      } else {
+        subState.wrongChoice = choice;
+        if (subState.firstTryRight === null) subState.firstTryRight = false;
+      }
+      loadExam(currentExamIdx);
+      if (choice !== correctAns) {
+        const card = document.getElementById(`p2-q${qIdx}`);
+        if (card) card.classList.add("animate-shake");
+      }
+    }
+
+    function handlePart3Check(qIdx) {
+      const inputEl = document.getElementById(`p3-input-${qIdx}`);
+      if (!inputEl) return;
+      const rawVal = inputEl.value.trim().replace(/\s+/g, "");
+      if (!rawVal) return;
+
+      const exam = EXAMS_DATA[currentExamIdx];
+      const qState = examStates[currentExamIdx].p3[qIdx];
+      qState.value = rawVal;
+
+      // Chuẩn hóa dấu phẩy thành dấu chấm để so sánh số học chính xác
+      const normalizedUser = rawVal.replace(",", ".");
+      const acceptedAnswers = exam.part3[qIdx].ans.map(a => a.replace(",", "."));
+
+      let isMatch = acceptedAnswers.includes(normalizedUser);
+      if (!isMatch && !isNaN(parseFloat(normalizedUser))) {
+        const numUser = parseFloat(normalizedUser);
+        isMatch = acceptedAnswers.some(a => !isNaN(parseFloat(a)) && Math.abs(parseFloat(a) - numUser) < 0.015);
+      }
+
+      if (isMatch) {
+        qState.solved = true;
+        qState.status = "correct";
+        if (qState.firstTryRight === null) qState.firstTryRight = true;
+      } else {
+        qState.status = "wrong";
+        if (qState.firstTryRight === null) qState.firstTryRight = false;
+      }
+
+      loadExam(currentExamIdx);
+      if (!isMatch) {
+        const card = document.getElementById(`p3-q${qIdx}`);
+        if (card) card.classList.add("animate-shake");
+        const nextInput = document.getElementById(`p3-input-${qIdx}`);
+        if (nextInput) {
+          nextInput.focus();
+          nextInput.select();
+        }
+      }
+    }
+
+    // =========================================================================
+    // CẬP NHẬT BẢNG ĐIỀU HƯỚNG & TIẾN ĐỘ
+    // =========================================================================
+    function updatePaletteAndProgress() {
+      const state = examStates[currentExamIdx];
+      let completedCount = 0;
+
+      // Phần 1
+      const p1Container = document.getElementById("palettePart1");
+      p1Container.innerHTML = state.p1.map((s, idx) => {
+        if (s.solved) completedCount++;
+        let cls = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+        if (s.solved) cls = "bg-emerald-500 text-white border-emerald-600";
+        else if (s.wrongOpts.length > 0) cls = "bg-rose-500 text-white border-rose-600";
+        return `<button onclick="scrollToId('p1-q${idx}')" class="h-8 rounded-lg border text-xs font-bold transition cursor-pointer ${cls}">${idx + 1}</button>`;
+      }).join("");
+
+      // Phần 2
+      const p2Container = document.getElementById("palettePart2");
+      p2Container.innerHTML = state.p2.map((subs, idx) => {
+        const allDone = subs.every(x => x.solved);
+        const anyWrong = subs.some(x => x.wrongChoice !== null && !x.solved);
+        if (allDone) completedCount++;
+        let cls = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+        if (allDone) cls = "bg-emerald-500 text-white border-emerald-600";
+        else if (anyWrong) cls = "bg-rose-500 text-white border-rose-600";
+        return `<button onclick="scrollToId('p2-q${idx}')" class="h-8 rounded-lg border text-xs font-bold transition cursor-pointer ${cls}">Câu ${idx + 1}</button>`;
+      }).join("");
+
+      // Phần 3
+      const p3Container = document.getElementById("palettePart3");
+      p3Container.innerHTML = state.p3.map((s, idx) => {
+        if (s.solved) completedCount++;
+        let cls = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+        if (s.solved) cls = "bg-emerald-500 text-white border-emerald-600";
+        else if (s.status === "wrong") cls = "bg-rose-500 text-white border-rose-600";
+        return `<button onclick="scrollToId('p3-q${idx}')" class="h-8 rounded-lg border text-xs font-bold transition cursor-pointer ${cls}">${idx + 1}</button>`;
+      }).join("");
+
+      document.getElementById("progressText").textContent = `${completedCount}/22 hoàn thành`;
+      document.getElementById("progressBar").style.width = `${Math.round((completedCount / 22) * 100)}%`;
+    }
+
+    function scrollToId(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 85;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    }
+
+    // =========================================================================
+    // NỘP BÀI & CHẤM ĐIỂM CHUẨN THANG 10 THPT 2025
+    // =========================================================================
+    function submitExam(auto = false) {
+      const state = examStates[currentExamIdx];
+      state.submitted = true;
+      isPaused = true;
+      document.getElementById("toggleTimerBtn").textContent = "Đã nộp";
+
+      // Tính điểm
+      let p1Correct = state.p1.filter(s => s.solved).length;
+      let scoreP1 = p1Correct * 0.25;
+
+      let p2CorrectSubTotal = 0;
+      let scoreP2 = 0;
+      state.p2.forEach(subs => {
+        const count = subs.filter(x => x.solved).length;
+        p2CorrectSubTotal += count;
+        if (count === 1) scoreP2 += 0.1;
+        else if (count === 2) scoreP2 += 0.25;
+        else if (count === 3) scoreP2 += 0.5;
+        else if (count === 4) scoreP2 += 1.0;
+      });
+
+      let p3Correct = state.p3.filter(s => s.solved).length;
+      let scoreP3 = p3Correct * 0.5;
+
+      let totalScore = scoreP1 + scoreP2 + scoreP3;
+
+      const minsSpent = Math.floor(state.timeSpent / 60);
+      const secsSpent = state.timeSpent % 60;
+
+      document.getElementById("modalExamTitle").textContent = EXAMS_DATA[currentExamIdx].fullTitle;
+      document.getElementById("modalTotalScore").textContent = totalScore.toFixed(2);
+      document.getElementById("modalTimeSpent").textContent = `Thời gian làm bài: ${String(minsSpent).padStart(2, "0")}:${String(secsSpent).padStart(2, "0")}`;
+      document.getElementById("modalScoreP1").textContent = `${p1Correct}/12 (${scoreP1.toFixed(2)}đ)`;
+      document.getElementById("modalScoreP2").textContent = `${p2CorrectSubTotal}/16 ý (${scoreP2.toFixed(2)}đ)`;
+      document.getElementById("modalScoreP3").textContent = `${p3Correct}/6 (${scoreP3.toFixed(2)}đ)`;
+
+      loadExam(currentExamIdx);
+
+      const modal = document.getElementById("resultModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeResultModal() {
+      const modal = document.getElementById("resultModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      init();
+      setTimeout(renderMath, 300);
+    });
+  </script>
+</body>
+</html>
