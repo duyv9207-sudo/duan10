@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Tập Khối 12 | Toán và Kiến thức chung</title>
+  <title>Ôn Tập Khối 12 | Toán, Giáo dục quốc phòng và Tiếng Anh</title>
+  <meta name="description" content="Trang ôn tập khối 12 gồm đề Toán, Giáo dục quốc phòng và Tiếng Anh. Chọn môn học rồi chọn đề để bắt đầu." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -235,12 +236,12 @@
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-extrabold text-slate-800 leading-tight">ÔN TẬP KHỐI 12</h1>
-          <p class="text-xs text-slate-500 font-medium">5 đề Toán và 121 câu kiến thức chung</p>
+          <p class="text-xs text-slate-500 font-medium">Chọn môn học và đề bạn muốn ôn</p>
         </div>
       </div>
 
-      <!-- Bộ chọn 5 Đề -->
-      <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl overflow-x-auto max-w-full" id="examTabs">
+      <!-- Bộ chọn môn học và đề -->
+      <div class="relative max-w-full" id="examTabs">
         <!-- Render bằng JS -->
       </div>
 
@@ -400,6 +401,7 @@
       // ==================== ĐỀ 1 ====================
       {
         id: 1,
+        subject: "Toán",
         title: "Đề Số 1",
         fullTitle: "ĐỀ THAM KHẢO SỐ 1 - CUỐI HKI TOÁN 12",
         part1: [
@@ -556,6 +558,7 @@
       // ==================== ĐỀ 2 ====================
       {
         id: 2,
+        subject: "Toán",
         title: "Đề Số 2",
         fullTitle: "ĐỀ TIÊN TRI SỐ 2 - CUỐI HKI TOÁN 12",
         part1: [
@@ -711,6 +714,7 @@
       // ==================== ĐỀ 3 ====================
       {
         id: 3,
+        subject: "Toán",
         title: "Đề Số 3",
         fullTitle: "ĐỀ TIÊN TRI SỐ 3 - CUỐI HKI TOÁN 12",
         part1: [
@@ -866,6 +870,7 @@
       // ==================== ĐỀ 4 ====================
       {
         id: 4,
+        subject: "Toán",
         title: "Đề Số 4",
         fullTitle: "ĐỀ TIÊN TRI SỐ 4 - CUỐI HKI TOÁN 12",
         part1: [
@@ -1021,6 +1026,7 @@
       // ==================== ĐỀ 5 ====================
       {
         id: 5,
+        subject: "Toán",
         title: "Đề Số 5",
         fullTitle: "ĐỀ TIÊN TRI SỐ 5 - CUỐI HKI TOÁN 12",
         part1: [
@@ -1205,8 +1211,9 @@
     // Bộ câu hỏi nhập từ tài liệu Word; đáp án lấy theo chữ được gạch chân.
     EXAMS_DATA.push({
   "id": 6,
-  "title": "Kiến thức chung",
-  "fullTitle": "ÔN TẬP KIẾN THỨC CHUNG KHỐI 12",
+      "subject": "Giáo dục quốc phòng",
+      "title": "Giáo dục quốc phòng",
+      "fullTitle": "ÔN TẬP GIÁO DỤC QUỐC PHÒNG KHỐI 12",
   "durationSeconds": 7200,
   "scoring": {
     "part1": 10,
@@ -2558,10 +2565,393 @@
     EXAMS_DATA[2].part2[2].items[2].ans = false;
     EXAMS_DATA[2].part2[2].explain = "• a) SAI: $S(x)=\\frac{x^2}{4\\pi}+\\frac{(12-x)^2}{32}$ giảm rồi tăng, nên không đồng biến trên toàn miền.<br>• b) ĐÚNG: $S(x)$ là hàm bậc hai có hệ số $x^2$ dương và có một điểm cực tiểu trong $(0;12)$.<br>• c) SAI: Mỗi hình vuông có cạnh $(12-x)/8$, nên tổng diện tích hai hình vuông là $(12-x)^2/32$. Vì vậy thời gian đúng là $T(x)=\\frac{5}{\\pi}x^2+\\frac{15}{16}(12-x)^2$; hệ số $15/32$ trong mệnh đề đã cho là sai.<br>• d) ĐÚNG: Dùng công thức đúng, $T'(x)=\\frac{10}{\\pi}x-\\frac{15}{8}(12-x)=0$ cho $x=\\frac{180\\pi}{80+15\\pi}\\approx4,4$ dm; đây là điểm đạt thời gian nhỏ nhất.";
 
+    // Bộ bài Unit 5 nhập từ file Word; các đáp án được rà soát theo đoạn đọc và phần tô xanh.
+    EXAMS_DATA.push({
+      id: 7,
+      subject: "Tiếng Anh",
+      title: "Unit 5",
+      fullTitle: "BÀI TẬP UNIT 5 – THE WORLD OF WORK",
+      durationSeconds: 2700,
+      scoring: { part1: 10, part2: 0, part3: 0 },
+      isKnowledge: true,
+      reviewNotes: [
+        "Câu VI.5 trong file tô xanh đáp án D, nhưng đoạn văn nói rõ phẩm chất quan trọng nhất là patient; đã sửa đáp án thành A.",
+        "Câu VII.4 và VII.5 có đáp án tô xanh không khớp đoạn đọc; đã sửa lần lượt thành B và C.",
+        "Câu III.16 có từ gạch chân Despite nhưng không có trong bốn lựa chọn; đã thay lựa chọn C bằng Despite để câu có đáp án đúng.",
+        "Câu II.10 lặp lựa chọn guidance ở B và D; trang chấp nhận cả hai lựa chọn này.",
+        "Câu IV.20 và IV.26 trùng nhau; IV.22 và IV.27 cũng trùng nhau. IV.24 nói về đô thị, IV.25 nói về xe đạp công cộng/môi trường, nên không trực tiếp thuộc chủ đề Unit 5. Nếu đề cương HKI gồm Unit 1–5 thì các chủ đề cũ vẫn có thể được ôn.",
+        "Câu V.6 thiếu câu dẫn trong file; tạm thêm yêu cầu chọn trật tự từ đúng. Đáp án A theo cấu trúc cụm danh từ.",
+        "Phần IV ghi nhầm phạm vi câu hỏi 13–17; trang sửa thành 19–30. Một số lỗi ngữ pháp đánh máy rõ ràng trong hai bài đọc cũng đã được chỉnh mà không đổi ý."
+      ],
+      part1: [
+        {
+          group: "I. Job advertisement – Questions 1–6",
+          context: "JOB ADVERTISEMENT: OFFICE ASSISTANT!<br>We are searching for a dedicated and (1) __________ office assistant to join our team. You will have the opportunity to grow and learn in a(n) (2) __________ where your ideas and contributions will be valued. The candidate (3) __________ in a fast-paced setting will assist with scheduling, answering calls, and client support. You will also have some downtime, so you can even (4) __________ a nap during longer breaks! To apply, simply fill in an application form and send it (5) __________ our HR department. We offer a great work-life balance and a chance to grow with our team. Don’t hesitate (6) __________ and join our dynamic company culture.",
+          q: "Question 1. Choose the option that best fits blank (1).",
+          options: ["energy", "energetic", "energetically", "energize"],
+          ans: 1,
+          explain: "An adjective is needed before “office assistant”; energetic is the adjective."
+        },
+        {
+          group: "I. Job advertisement – Questions 1–6",
+          q: "Question 2. Choose the option that best fits blank (2).",
+          options: ["environment office vibrant", "office vibrant environment", "vibrant environment office", "vibrant office environment"],
+          ans: 3,
+          explain: "The natural noun phrase is “a vibrant office environment”."
+        },
+        {
+          group: "I. Job advertisement – Questions 1–6",
+          q: "Question 3. Choose the option that best fits blank (3).",
+          options: ["who thrive", "is thriving", "thriving", "thrive"],
+          ans: 2,
+          explain: "The reduced relative clause “thriving in a fast-paced setting” modifies “candidate”."
+        },
+        {
+          group: "I. Job advertisement – Questions 1–6",
+          q: "Question 4. Choose the option that best fits blank (4).",
+          options: ["take", "do", "keep", "make"],
+          ans: 0,
+          explain: "The collocation is “take a nap”."
+        },
+        {
+          group: "I. Job advertisement – Questions 1–6",
+          q: "Question 5. Choose the option that best fits blank (5).",
+          options: ["for", "to", "from", "on"],
+          ans: 1,
+          explain: "We send an application “to” a department."
+        },
+        {
+          group: "I. Job advertisement – Questions 1–6",
+          q: "Question 6. Choose the option that best fits blank (6).",
+          options: ["to apply", "apply", "to applying", "applying"],
+          ans: 0,
+          explain: "“Hesitate” is followed by a to-infinitive: hesitate to apply."
+        },
+        {
+          group: "II. Volunteer leaflet – Questions 7–12",
+          context: "Make a Difference – Volunteer with Us!<br>Your time and kindness can change lives.<br><br>Why Volunteer?<br>Volunteering opens doors to new experiences, helping you connect with (7) __________ while making a real impact. You’ll meet people from different backgrounds and learn from diverse perspectives. It’s a meaningful way to (8) __________ to people who are in need, making a positive difference for yourself and those around you.<br><br>Ways to Contribute – Community Clean-Up<br>Be part of our (9) __________ to restore beauty to local parks and streets. Together, we create a cleaner, more welcoming space that everyone can enjoy and feel proud of.<br><br>Mentorship for Youth<br>Step into a rewarding role as a mentor, helping students navigate their studies and set meaningful goals. Encourage them to build confidence and grow the skills they need to thrive. Your (10) __________ can be the spark that motivates a young mind to aim higher and achieve more.<br><br>Elderly Care Visits<br>Spend time with seniors in care facilities, sharing stories and listening to theirs. (11) __________ these small acts of companionship, their days become brighter and more joyful. Your presence can (12) __________ their spirits and bring them comfort when they need it most.",
+          q: "Question 7. Choose the option that best fits blank (7).",
+          options: ["other", "another", "others", "the others"],
+          ans: 2,
+          explain: "“Others” is a plural pronoun meaning other people."
+        },
+        {
+          group: "II. Volunteer leaflet – Questions 7–12",
+          q: "Question 8. Choose the option that best fits blank (8).",
+          options: ["turn out", "make out", "reach out", "keep out"],
+          ans: 2,
+          explain: "“Reach out to people in need” means to contact or offer help to them."
+        },
+        {
+          group: "II. Volunteer leaflet – Questions 7–12",
+          q: "Question 9. Choose the option that best fits blank (9).",
+          options: ["reason", "excuse", "purpose", "mission"],
+          ans: 3,
+          explain: "A community clean-up can be described as a mission."
+        },
+        {
+          group: "II. Volunteer leaflet – Questions 7–12",
+          q: "Question 10. Choose the option that best fits blank (10).",
+          options: ["permission", "guidance", "application", "guidance"],
+          ans: [1, 3],
+          explain: "“Guidance” fits the meaning. The Word file accidentally repeats the same answer at B and D, so either is accepted."
+        },
+        {
+          group: "II. Volunteer leaflet – Questions 7–12",
+          q: "Question 11. Choose the option that best fits blank (11).",
+          options: ["Owing to", "Regardless of", "Instead of", "Except for"],
+          ans: 0,
+          explain: "“Owing to” means because of, so it explains why the visits brighten seniors’ days."
+        },
+        {
+          group: "II. Volunteer leaflet – Questions 7–12",
+          q: "Question 12. Choose the option that best fits blank (12).",
+          options: ["regulate", "imitate", "evaluate", "elevate"],
+          ans: 3,
+          explain: "“Elevate someone’s spirits” means to cheer them up."
+        },
+        {
+          group: "III. Travel delays leaflet – Questions 13–18",
+          context: "Turning Challenges into Opportunities<br><br>Dealing with Travel Delays<br>Traveling can be fun, but sometimes things do not go as planned. Flights may be postponed or even (13) __________, which can leave (14) __________ feeling uncomfortable. It is important to stay calm though these situations can be frustrating. (15) __________ people have experienced delays at airports, which can make the journey more stressful.<br><br>Making the Most of Your Airport Time<br>(16) __________ flight changes, there are many ways to pass the time at the airport. Travelers can enjoy a wide (17) __________ of activities, such as shopping, dining, or just relaxing. Some travelers may have (18) __________ a ticket for a lounge where they can sit comfortably while waiting for their flight.",
+          q: "Question 13. Choose the option that best fits blank (13).",
+          options: ["called off", "given off", "taken out", "carried on"],
+          ans: 0,
+          explain: "“Called off” means cancelled, matching the underlined word in the passage."
+        },
+        {
+          group: "III. Travel delays leaflet – Questions 13–18",
+          q: "Question 14. Choose the option that best fits blank (14).",
+          options: ["guests", "clients", "customers", "passengers"],
+          ans: 3,
+          explain: "Passengers are the people affected by flight delays."
+        },
+        {
+          group: "III. Travel delays leaflet – Questions 13–18",
+          q: "Question 15. Choose the option that best fits blank (15).",
+          options: ["Little", "Another", "Many", "Every"],
+          ans: 2,
+          explain: "“Many people have experienced” is grammatically and contextually correct."
+        },
+        {
+          group: "III. Travel delays leaflet – Questions 13–18",
+          q: "Question 16. Choose the option that best fits blank (16).",
+          options: ["Instead of", "Apart from", "Despite", "Due to"],
+          ans: 2,
+          explain: "The passage underlines “Despite”. The original choices did not include it; it has been added as option C."
+        },
+        {
+          group: "III. Travel delays leaflet – Questions 13–18",
+          q: "Question 17. Choose the option that best fits blank (17).",
+          options: ["level", "basis", "range", "amount"],
+          ans: 2,
+          explain: "The collocation is “a wide range of activities”."
+        },
+        {
+          group: "III. Travel delays leaflet – Questions 13–18",
+          q: "Question 18. Choose the option that best fits blank (18).",
+          options: ["reserved", "conserved", "preserved", "maintained"],
+          ans: 0,
+          explain: "“Reserved” means booked, matching the underlined word in the source."
+        },
+        {
+          group: "IV. Sentence ordering – Questions 19–30",
+          context: "Choose the option that arranges the utterances or sentences into a meaningful exchange or text. The source file’s instruction mistakenly said questions 13–17; the actual questions are numbered 19–30.",
+          q: "Question 19.<br>a. Huy: Hey, have you finished the sales report for this month?<br>b. John: Not yet, I’m still waiting for the data from the finance team. I should have it by this afternoon.<br>c. Huy: Alright, let me know if you need any help. We need to submit it by tomorrow morning.",
+          options: ["b – a – c", "a – b – c", "c – a – b", "b – c – a"],
+          ans: 1,
+          explain: "The question comes first, John answers, and Huy responds."
+        },
+        {
+          group: "IV. Sentence ordering – Questions 19–30",
+          q: "Question 20.<br>a. David: That's a great reason! I think you will thrive in that role.<br>b. Mia: I'm thinking about pursuing a career in marketing.<br>c. David: Hey, Mia! Have you decided what you want to do after graduation?<br>d. David: That sounds interesting! What attracted you to that field?<br>e. Mia: I love being creative and working with people.",
+          options: ["d – b – c – e – a", "c – b – d – e – a", "c – e – a – b – d", "d – e – a – b – c"],
+          ans: 1,
+          explain: "The conversation follows the order: ask about plans, answer, ask why, give a reason, respond."
+        },
+        {
+          group: "IV. Sentence ordering – Questions 19–30",
+          q: "Question 21. Arrange this job-application email.<br>Dear Mr. Smith,<br>a. I would like to express my interest in your job opening for a project manager.<br>b. I hope you are doing well.<br>c. Please let me know if we can schedule a meeting to discuss further.<br>d. I believe my skills and experience align with the requirements of this position.<br>e. Thank you for your time, and I look forward to hearing from you soon.<br>Sincerely,<br>John Doe",
+          options: ["d – b – a – c – e", "b – a – d – c – e", "a – e – c – b – d", "c – b – e – a – d"],
+          ans: 1,
+          explain: "A greeting is followed by the application, qualifications, meeting request, and closing."
+        },
+        {
+          group: "IV. Sentence ordering – Questions 19–30",
+          q: "Question 22.<br>a. However, as you become more confident, applying your skills to real-world projects will help you better understand complex IT concepts.<br>b. At the beginning, focusing on foundational skills like coding syntax and understanding algorithms is vital for building a strong knowledge base.<br>c. Once you master the basics, regular practice and hands-on experience are essential, with experts suggesting it can take around 400 to 800 hours to become proficient in programming languages like Python or Java.<br>d. Learning IT skills is crucial in today’s technology-driven world.<br>e. In conclusion, gaining IT skills can open up a world of opportunities in fields like data science, software development, and cybersecurity.",
+          options: ["a – b – d – c – e", "e – a – d – b – c", "b – e – a – c – d", "d – b – c – a – e"],
+          ans: 3,
+          explain: "Start with the topic sentence, then foundational skills, practice, real-world projects, and the conclusion."
+        },
+        {
+          group: "IV. Sentence ordering – Questions 19–30",
+          q: "Question 23.<br>a. Besides, I excel in my classes, consistently achieving high scores.<br>b. I'm a responsible high school student looking for a part-time job that will allow me to gain valuable experience.<br>c. I can manage my time effectively and always meet deadlines both at school and in any jobs I take on.<br>d. But academics aren't my only strength – I'm also really organized.<br>e. I believe I have great teamwork skills as I'm always happy to work with others and contribute my ideas to achieve a common goal.",
+          options: ["b – d – c – a – e", "b – a – e – d – c", "b – e – a – d – c", "b – c – e – d – a"],
+          ans: 1,
+          explain: "The sequence introduces the student, mentions academic achievement and teamwork, then contrasts these with organizational skills and gives an example."
+        },
+        {
+          group: "IV. Sentence ordering – Questions 19–30",
+          q: "Question 24. Arrange the sentences about changes in the city center.<br>a. It was formerly a quiet area with only a few shops and restaurants, but now it is bustling with activity.<br>b. In addition to the new shops, several parks have been developed, providing green spaces for relaxation and recreation.<br>c. New businesses have opened, attracting both locals and tourists, which has greatly enhanced the vibrancy of the neighborhood.<br>d. The city center has undergone significant changes over the past decade.<br>e. As a result of these improvements, the city center has become a popular destination for events and gatherings, fostering a strong sense of community.",
+          options: ["d-e-a-c-b", "d-a-c-b-e", "d-b-e-c-a", "d-c-e-a-b"],
+          ans: 1,
+          explain: "The passage introduces the changes, describes the former and current state, gives examples, then states the result."
+        },
+        {
+          group: "IV. Sentence ordering – Questions 19–30",
+          q: "Question 25.<br>a. John: The city has launched a new public bike system to reduce air pollution.<br>b. Anna: That's a smart move! It can also help people stay fit.<br>c. John: Exactly. More people cycling means fewer cars on the road.<br>d. Anna: True. I hope they build more bike lanes soon.<br>e. Anna: Have you heard about the city's latest environmental project?",
+          options: ["e – a – b – c – d", "e – b – a – d – c", "a – c – b – d – e", "e – a – c – b – d"],
+          ans: 0,
+          explain: "Anna asks about the project, John explains it, Anna reacts, John adds a point, and Anna closes."
+        },
+        {
+          group: "IV. Sentence ordering – Questions 19–30",
+          q: "Question 26.<br>a. David: That's a great reason! I think you will thrive in that role.<br>b. Mia: I'm thinking about pursuing a career in marketing.<br>c. David: Hey, Mia! Have you decided what you want to do after graduation?<br>d. David: That sounds interesting! What attracted you to that field?<br>e. Mia: I love being creative and working with people.",
+          options: ["d – b – c – e – a", "c – b – d – e – a", "c – e – a – b – d", "d – e – a – b – c"],
+          ans: 1,
+          explain: "This repeats Question 20 in the Word file."
+        },
+        {
+          group: "IV. Sentence ordering – Questions 19–30",
+          q: "Question 27.<br>a. However, as you become more confident, applying your skills to real-world projects will help you better understand complex IT concepts.<br>b. At the beginning, focusing on foundational skills like coding syntax and understanding algorithms is vital for building a strong knowledge base.<br>c. Once you master the basics, regular practice and hands-on experience are essential, with experts suggesting it can take around 400 to 800 hours to become proficient in programming languages like Python or Java.<br>d. Learning IT skills is crucial in today’s technology-driven world.<br>e. In conclusion, gaining IT skills can open up a world of opportunities in fields like data science, software development, and cybersecurity.",
+          options: ["a – b – d – c – e", "e – a – d – b – c", "b – e – a – c – d", "d – b – c – a – e"],
+          ans: 3,
+          explain: "This repeats Question 22 in the Word file."
+        },
+        {
+          group: "IV. Sentence ordering – Questions 19–30",
+          q: "Question 28. Arrange this job advertisement.<br>a. Firstly, the position is part-time, requiring 15 hours per week, and offers flexible working hours.<br>b. We are looking for an enthusiastic office assistant to join our team.<br>c. Secondly, no prior experience is necessary; we welcome candidates with a positive attitude and willingness to learn. Basic computer skills are a plus.<br>d. To apply, please send your resume to email@example.com. Feel free to include a brief note about your interest in the position.<br>e. Besides, we offer a competitive hourly pay, a supportive work environment, and opportunities for growth within the company.",
+          options: ["b-a-c-e-d", "d-a-c-e-b", "e-a-b-c-d", "e-a-b-c-d"],
+          ans: 0,
+          explain: "Begin with the job opening, give the main details and benefits, and finish with how to apply. The source also repeats the option C label."
+        },
+        {
+          group: "IV. Sentence ordering – Questions 19–30",
+          q: "Question 29. Arrange this email.<br>a. I worked at a local store in town, helping customers find what they needed and keeping things organised.<br>b. Hi Anna,<br>c. I’d love to catch up and share more details when we meet. Let me know when you’re free for a coffee or a chat.<br>d. I hope this email finds you well! I wanted to share some exciting news with you. Last summer, I took a part-time job as a shop assistant, which gave me a fantastic experience.<br>e. Best wishes,<br>f. It was a great way to earn some extra cash and fill my days with something exciting.<br>g. Moreover, the best part was the friendly team I got to work with, and I learned a lot about customer service and teamwork.",
+          options: ["b-a-d-c-g-f-e", "b-d-a-f-g-c-e", "b-c-d-a-f-g-e", "b-f-d-a-g-c-e"],
+          ans: 1,
+          explain: "The email has a greeting, news about the job, details, benefits, a friendly closing line, and a sign-off."
+        },
+        {
+          group: "IV. Sentence ordering – Questions 19–30",
+          q: "Question 30. Arrange the paragraph about job satisfaction.<br>a. Firstly, the nature of the work itself plays an important role; individuals often find satisfaction in tasks that match their skills and interests.<br>b. Finally, effective communication and recognition for contributions encourage a positive work atmosphere, which reinforces job satisfaction among employees.<br>c. Moreover, fair and competitive compensation is a significant factor, as financial security contributes to overall job satisfaction.<br>d. Secondly, the work environment is equally crucial, encompassing factors like workplace culture, interpersonal relationships, and organisational policies.<br>e. Job satisfaction is influenced by a variety of factors that shape the overall work experience.",
+          options: ["e-d-c-a-b", "e-c-d-a-b", "e-c-a-d-b", "e-a-d-c-b"],
+          ans: 3,
+          explain: "The topic sentence is followed by the first, second, and further factors, then the final factor."
+        },
+        {
+          group: "V. Career leaflet – Questions 1–6",
+          context: "FIND YOUR FUTURE CAREER!<br>Are you looking for a job that matches your interests and abilities? Join our Career Orientation Programme to explore different career opportunities and prepare yourself for the world of work!<br><br>Our programme offers a wide range of (1) __________ activities, including career talks, job interviews and practical workshops. You will meet experienced professionals (2) __________ can share useful advice about their careers.<br><br>We also provide information about the skills and qualifications needed for different jobs. Developing good communication skills is particularly (3) __________ for young people who want to succeed in the workplace.<br><br>In addition, participants will learn how to write a professional CV and prepare (4) __________ job interviews. Our trainers will help you develop important skills such as teamwork, problem-solving and time management.<br><br>Although finding a suitable job can be challenging, having a clear career plan can help you achieve your goals. So, don’t miss this opportunity to gain valuable experience (5) __________ you can make better decisions about your future career!<br><br>Register now and take the first step towards a successful career!",
+          q: "Question 1. Choose the option that best fits blank (1).",
+          options: ["challenging", "rewarding", "irrelevant", "harmful"],
+          ans: 1,
+          explain: "“Rewarding activities” fits the positive context of a career programme."
+        },
+        {
+          group: "V. Career leaflet – Questions 1–6",
+          q: "Question 2. Choose the option that best fits blank (2).",
+          options: ["which", "whose", "who", "whom"],
+          ans: 2,
+          explain: "“Who” is the subject relative pronoun referring to people."
+        },
+        {
+          group: "V. Career leaflet – Questions 1–6",
+          q: "Question 3. Choose the option that best fits blank (3).",
+          options: ["importance", "importantly", "important", "import"],
+          ans: 2,
+          explain: "A predicate adjective follows “is”: communication skills are important."
+        },
+        {
+          group: "V. Career leaflet – Questions 1–6",
+          q: "Question 4. Choose the option that best fits blank (4).",
+          options: ["for", "with", "about", "at"],
+          ans: 0,
+          explain: "The collocation is “prepare for a job interview”."
+        },
+        {
+          group: "V. Career leaflet – Questions 1–6",
+          q: "Question 5. Choose the option that best fits blank (5).",
+          options: ["so that", "because", "although", "but"],
+          ans: 0,
+          explain: "“So that” introduces the purpose of gaining experience."
+        },
+        {
+          group: "V. Career leaflet – Questions 1–6",
+          q: "Question 6. Choose the correctly ordered phrase. The source file has no question stem for this item.",
+          options: ["practical career development", "career practical development", "development career practical", "practical development career"],
+          ans: 0,
+          explain: "The adjective “practical” modifies the noun phrase “career development”."
+        },
+        {
+          group: "VI. Reading – Becoming a teacher – Questions 1–7",
+          context: "Becoming a teacher demands not only knowledge in an academic field but also a personal commitment to lifelong learning, and enthusiasm for sharing knowledge with other people. To become one of those noble educators in the USA, one has to satisfy several basic requirements.<br><br>First and foremost, it is a prerequisite to have a bachelor's degree in education. If a candidate already has a bachelor's degree in another field, a teacher preparation program is needed. Almost every school in the USA understands that real classroom teaching experience is a <u>vital</u> part of a teacher's training. Before taking over a class, a person typically needs to complete a training program, including working as a supervised student teacher.<br><br>People who want to become university teachers need master's degrees. Getting a master's degree is a necessity, but if it is gained too early, there may be concerns that the candidate lacks the real-world experience to go with it. Very few schools want to hire novices with little or no classroom experience and even if <u>they</u> are accepted, they are usually ill-paid. One wise solution is for future postgraduates to start working as teachers before going on to gain their master's degree.<br><br>Besides knowledge and experience, certain personal qualities are also required. A teacher should be positive, prepared, focused, and most importantly, <u>patient</u>. Being a teacher involves being aware that learning can sometimes be hard work, even for the most motivated students. Teaching can also be tiring and frustrating, so teaching candidates have to practice being patient with themselves. In short, teaching requires a combination of qualifications, experience, and personal qualities. Teaching candidates who meet the mandatory requirements are always in demand in the USA.",
+          q: "Question 1. What is the text mainly about?",
+          options: ["The importance of teachers.", "The advantages and disadvantages of being a teacher in the USA.", "The difference of teaching career.", "The basic requirements of being a teacher in the USA."],
+          ans: 3,
+          explain: "The passage focuses on the qualifications, experience, and qualities required to become a teacher."
+        },
+        {
+          group: "VI. Reading – Becoming a teacher – Questions 1–7",
+          q: "Question 2. According to the text, future postgraduates should start working as teachers ____.",
+          options: ["after gaining their master's degree.", "during the time they are studying for their master's degree.", "before studying for their master's degree.", "before studying for their bachelor's degree."],
+          ans: 2,
+          explain: "The passage says they should work as teachers before going on to gain their master's degree."
+        },
+        {
+          group: "VI. Reading – Becoming a teacher – Questions 1–7",
+          q: "Question 3. The word “vital” in paragraph 2 is closest in meaning to ____.",
+          options: ["very useless", "very easy", "very important", "very interesting"],
+          ans: 2,
+          explain: "In this context, “vital” means essential or very important."
+        },
+        {
+          group: "VI. Reading – Becoming a teacher – Questions 1–7",
+          q: "Question 4. Teaching requires a combination of many things EXCEPT ____.",
+          options: ["qualifications", "personal qualities", "experience", "appearance"],
+          ans: 3,
+          explain: "The passage lists qualifications, experience, and personal qualities, but not appearance."
+        },
+        {
+          group: "VI. Reading – Becoming a teacher – Questions 1–7",
+          q: "Question 5. According to the text, the most important quality of a teacher is ____.",
+          options: ["being patient", "being able to work hard", "being prepared", "being a role model"],
+          ans: 0,
+          explain: "The passage explicitly says “most importantly, patient.” The source's green mark on D did not match the passage."
+        },
+        {
+          group: "VI. Reading – Becoming a teacher – Questions 1–7",
+          q: "Question 6. The word “they” in paragraph 3 refers to ____.",
+          options: ["postgraduates", "novices", "schools", "teachers"],
+          ans: 1,
+          explain: "“They” refers to novices who may be accepted by schools."
+        },
+        {
+          group: "VI. Reading – Becoming a teacher – Questions 1–7",
+          q: "Question 7. According to the text, all of the following are true EXCEPT ____.",
+          options: ["Those who want to become university teachers need master's degrees.", "A teacher needs to be aware that learning can sometimes be hard work.", "A great number of schools in the USA want to hire novices with little or no classroom experience.", "In the USA, a training program is typically completed before one takes over a class."],
+          ans: 2,
+          explain: "The passage says very few schools want to hire novices with little or no classroom experience."
+        },
+        {
+          group: "VII. Reading – Traveling to work – Questions 1–7",
+          context: "TRAVELING TO WORK<br>If you were going to choose a job that involves travel, what would be your first choice? There are many jobs available today that give people opportunities to travel. Although many traveling careers sound fantastic, <u>they</u> also have disadvantages.<br><br>Being an au pair is an excellent way to visit different countries, live in different places around the world, and get a feel for the culture. Au pairs live with the families they are placed with and take care of children. Many parents include au pairs in family events and vacations, so they experience many aspects of the new culture while on the job. However, many activities are centered around the children, so au pairs may not get to experience many things that interest adults.<br><br>For people who want more freedom while working abroad, being an English teacher may be a good choice. There are English teaching jobs in almost every country in the world. People teaching English abroad often have a chance to travel around the country on weekends. One drawback is that many teachers spend time with other English teachers and do not have time to learn the country's language.<br><br>The nickname “roadie” implies that this job involves life on the road. Roadies work and travel with bands and provide technical support. They can be lighting and stage crew who set up the stage and take it down before and after events. They can also be technicians helping band members with their instruments. International tours take a band's crew to cities around the world, often requiring air travel. However, the crew does not get much time off, so they may travel to several countries without seeing much besides concert venues and hotels.<br><br>Similarly, flight attendants often travel to cities around the world, but they do not see much besides the inside of airplanes and hotels. When they do have time off, they can often fly at no cost, and family members can sometimes fly free as well. It is widely thought that a flight attendant job is <u>glamorous</u>, but flight attendants must deal with travel hassles and security issues.<br><br>All jobs have advantages and disadvantages, whether or not you travel for work, so if you have the travel bug, keep these jobs in mind for the future.",
+          q: "Question 1. Which of the following is a disadvantage of the job as an au pair?",
+          options: ["They experience many interesting things.", "They live in different places around the world.", "They experience many aspects of the new culture.", "Most activities are centered around children."],
+          ans: 3,
+          explain: "The passage identifies the child-centered activities as a drawback for au pairs."
+        },
+        {
+          group: "VII. Reading – Traveling to work – Questions 1–7",
+          q: "Question 2. What does the passage mainly discuss?",
+          options: ["Jobs with opportunities to travel.", "Disadvantages of traveling jobs.", "Traveling to and from work.", "Jobs involving travel by plane."],
+          ans: 0,
+          explain: "It describes several careers that involve travel, along with their advantages and disadvantages."
+        },
+        {
+          group: "VII. Reading – Traveling to work – Questions 1–7",
+          q: "Question 3. The word “glamorous” in paragraph 5 is closest in meaning to ____.",
+          options: ["skilled", "attractive", "permanent", "challenging"],
+          ans: 1,
+          explain: "“Glamorous” means attractive or exciting in an appealing way."
+        },
+        {
+          group: "VII. Reading – Traveling to work – Questions 1–7",
+          q: "Question 4. How is a flight attendant’s job similar to a roadie’s?",
+          options: ["Family members may not have to pay for flights.", "A lot of time is spent indoors.", "They must deal with travel hassles.", "They provide technical support."],
+          ans: 1,
+          explain: "Both jobs involve spending time in planes, hotels, or concert venues and seeing little of the places visited. The source's green-marked C is not supported as a similarity."
+        },
+        {
+          group: "VII. Reading – Traveling to work – Questions 1–7",
+          q: "Question 5. The word “they” in paragraph 1 refers to ____.",
+          options: ["people", "opportunities", "careers", "disadvantages"],
+          ans: 2,
+          explain: "In “Although many traveling careers sound fantastic, they also have disadvantages”, “they” refers to careers. The source's green-marked A is incorrect."
+        },
+        {
+          group: "VII. Reading – Traveling to work – Questions 1–7",
+          q: "Question 6. Which of the following is something a roadie might do?",
+          options: ["Set up the lights for a performance.", "Play the guitar in front of a large audience.", "Clean hotel rooms after the band and crew have left.", "Work on the road."],
+          ans: 0,
+          explain: "Roadies can be lighting and stage crew who set up the stage."
+        },
+        {
+          group: "VII. Reading – Traveling to work – Questions 1–7",
+          q: "Question 7. It can be inferred from the passage that ____.",
+          options: ["Traveling careers have more disadvantages than other careers.", "English teachers abroad do not know the language of the country where they work.", "It is important to choose a job whose benefits outweigh its drawbacks.", "People who want to travel are more likely to get a job."],
+          ans: 2,
+          explain: "The passage presents benefits and drawbacks and advises readers to keep both in mind when considering these jobs."
+        }
+      ],
+      part2: [],
+      part3: []
+    });
+
     // =========================================================================
     // QUẢN LÝ TRẠNG THÁI (STATE) & ĐỒNG HỒ
     // =========================================================================
     let currentExamIdx = 0;
+    let currentSubject = EXAMS_DATA[0]?.subject || EXAMS_DATA[0]?.title || "";
+    let subjectMenuOpen = false;
     let timerInterval = null;
 
     function createExamState(exam) {
@@ -2593,20 +2983,68 @@
 
     function renderExamTabs() {
       const container = document.getElementById("examTabs");
-      container.innerHTML = EXAMS_DATA.map((ex, idx) => `
-        <button onclick="switchExam(${idx})"
-          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
-            idx === currentExamIdx
-              ? "bg-indigo-600 text-white shadow-sm"
-              : "text-slate-600 hover:bg-slate-200/70"
-          }">
-          ${ex.title}
-        </button>
-      `).join("");
+      const subjects = [...new Set(EXAMS_DATA.map(ex => ex.subject || ex.title))];
+      const activeSubjectExams = EXAMS_DATA
+        .map((ex, idx) => ({ ex, idx }))
+        .filter(item => (item.ex.subject || item.ex.title) === currentSubject);
+      const showExamMenu = subjectMenuOpen && activeSubjectExams.length > 1;
+
+      container.innerHTML = `
+        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl overflow-x-auto max-w-full" role="tablist" aria-label="Chọn môn học">
+          ${subjects.map(subject => {
+            const active = subject === currentSubject;
+            const count = EXAMS_DATA.filter(ex => (ex.subject || ex.title) === subject).length;
+            return `
+              <button onclick="selectSubject('${subject}')" aria-expanded="${active && count > 1 && subjectMenuOpen}"
+                class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${active ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:bg-slate-200/70"}">
+                ${subject}${count > 1 ? (active && subjectMenuOpen ? " ▴" : " ▾") : ""}
+              </button>
+            `;
+          }).join("")}
+        </div>
+        ${showExamMenu ? `
+          <div class="absolute left-0 top-full mt-2 z-50 min-w-56 max-w-[92vw] sm:max-w-xs rounded-xl border border-slate-200 bg-white p-2 shadow-xl" role="menu" aria-label="Chọn đề hoặc tài liệu">
+            <p class="px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-400">Chọn đề hoặc tài liệu</p>
+            ${activeSubjectExams.map(({ex, idx}) => `
+              <button onclick="switchExam(${idx})" role="menuitem"
+                class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold transition ${idx === currentExamIdx ? "bg-indigo-50 text-indigo-700" : "text-slate-700 hover:bg-slate-50"}">
+                <span>${ex.title}</span>
+                ${idx === currentExamIdx ? '<span aria-hidden="true">✓</span>' : ""}
+              </button>
+            `).join("")}
+          </div>
+        ` : ""}
+      `;
+    }
+
+    function selectSubject(subject) {
+      const subjectExams = EXAMS_DATA
+        .map((ex, idx) => ({ ex, idx }))
+        .filter(item => (item.ex.subject || item.ex.title) === subject);
+      if (!subjectExams.length) return;
+
+      const wasActive = subject === currentSubject;
+      currentSubject = subject;
+      if (subjectExams.length > 1) {
+        if (!wasActive) {
+          currentExamIdx = subjectExams[0].idx;
+          loadExam(currentExamIdx);
+          subjectMenuOpen = true;
+        } else {
+          subjectMenuOpen = !subjectMenuOpen;
+        }
+      } else {
+        currentExamIdx = subjectExams[0].idx;
+        subjectMenuOpen = false;
+        loadExam(currentExamIdx);
+      }
+      renderExamTabs();
     }
 
     function switchExam(idx) {
       currentExamIdx = idx;
+      currentSubject = EXAMS_DATA[idx].subject || EXAMS_DATA[idx].title;
+      subjectMenuOpen = EXAMS_DATA.filter(ex => (ex.subject || ex.title) === currentSubject).length > 1;
       renderExamTabs();
       loadExam(idx);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2712,10 +3150,30 @@
           </div>
       `;
 
+      if (exam.reviewNotes?.length) {
+        html += `
+          <aside class="rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-5 text-sm text-amber-950">
+            <h3 class="font-extrabold text-amber-900 mb-2">Ghi chú rà soát đề</h3>
+            <ul class="list-disc pl-5 space-y-1.5">${exam.reviewNotes.map(note => `<li>${note}</li>`).join("")}</ul>
+          </aside>
+        `;
+      }
+
+      let activePart1Group = "";
       exam.part1.forEach((item, qIdx) => {
         const qState = state.p1[qIdx];
         const letters = ["A", "B", "C", "D"];
         const showExplain = qState.solved || state.submitted;
+
+        if (item.group && item.group !== activePart1Group) {
+          activePart1Group = item.group;
+          html += `
+            <div class="rounded-2xl border border-indigo-100 bg-indigo-50/70 p-4 sm:p-5">
+              <h4 class="font-extrabold text-indigo-950 mb-2">${item.group}</h4>
+              ${item.context ? `<div class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${item.context}</div>` : ""}
+            </div>
+          `;
+        }
 
         html += `
           <div id="p1-q${qIdx}" class="bg-white rounded-2xl border ${qState.solved ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-200'} p-5 shadow-sm transition">
@@ -2727,7 +3185,8 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
               ${item.options.map((opt, oIdx) => {
                 const isWrong = qState.wrongOpts.includes(oIdx);
-                const isCorrect = (qState.solved || state.submitted) && oIdx === item.ans;
+                const correctChoices = Array.isArray(item.ans) ? item.ans : [item.ans];
+                const isCorrect = (qState.solved || state.submitted) && correctChoices.includes(oIdx);
                 let btnClass = "border-slate-200 bg-slate-50/70 hover:bg-indigo-50/60 hover:border-indigo-300 text-slate-700";
                 let badgeClass = "bg-white text-slate-700 border-slate-300";
 
@@ -2760,7 +3219,7 @@
 
             ${showExplain ? `
               <div class="mt-4 p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                <p class="font-bold text-emerald-800 mb-1">📖 Đáp án / lời giải (Đáp án ${letters[item.ans]}):</p>
+                <p class="font-bold text-emerald-800 mb-1">📖 Đáp án / lời giải (Đáp án ${Array.isArray(item.ans) ? item.ans.map(i => letters[i]).join(" / ") : letters[item.ans]}):</p>
                 <p>${item.explain}</p>
               </div>
             ` : ''}
@@ -2918,7 +3377,8 @@
       if (examStates[currentExamIdx].submitted || qState.solved || qState.wrongOpts.includes(oIdx)) return;
 
       const correctAns = exam.part1[qIdx].ans;
-      if (oIdx === correctAns) {
+      const isCorrect = Array.isArray(correctAns) ? correctAns.includes(oIdx) : oIdx === correctAns;
+      if (isCorrect) {
         qState.solved = true;
         if (qState.firstTryRight === null) qState.firstTryRight = true;
       } else {
@@ -2926,7 +3386,7 @@
         if (qState.firstTryRight === null) qState.firstTryRight = false;
       }
       loadExam(currentExamIdx);
-      if (oIdx !== correctAns) {
+      if (!isCorrect) {
         const card = document.getElementById(`p1-q${qIdx}`);
         if (card) card.classList.add("animate-shake");
       }
